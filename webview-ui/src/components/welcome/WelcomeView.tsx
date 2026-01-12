@@ -102,7 +102,7 @@ const WelcomeView = () => {
 										...baseProviders,
 										{
 											slug: "roo",
-											name: "Roo Code Cloud",
+											name: "ThunderflowAI Cloud",
 											description: t("welcome:routers.roo.description"),
 											incentive: t("welcome:routers.roo.incentive"),
 											authUrl: "#", // Placeholder since onClick handler will prevent default
@@ -156,7 +156,11 @@ const WelcomeView = () => {
 									)}
 									<div className="w-8 h-8 flex-shrink-0">
 										<img
-											src={`${imagesBaseUri}/${provider.slug}.png`}
+											src={
+												provider.slug === "roo"
+													? `${imagesBaseUri}/ThunderLogo.avif`
+													: `${imagesBaseUri}/${provider.slug}.png`
+											}
 											alt={provider.name}
 											className="w-full h-full object-contain"
 										/>

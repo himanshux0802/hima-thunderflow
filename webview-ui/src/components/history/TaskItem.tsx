@@ -46,54 +46,108 @@ const TaskItem = ({
 		<div
 			key={item.id}
 			data-testid={`task-item-${item.id}`}
-			className={cn(
-				"cursor-pointer group bg-vscode-editor-background rounded relative overflow-hidden border border-transparent hover:bg-vscode-list-hoverBackground transition-colors",
-				className,
-			)}
+			className={cn("cursor-pointer group relative overflow-hidden", className)}
+			style={{
+				background: "linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+				border: "1px solid rgba(255, 255, 255, 0.1)",
+				borderRadius: "16px",
+				padding: "12px",
+				marginBottom: "8px",
+				boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+				transition: "all 0.2s ease",
+			}}
+			onMouseEnter={(e) => {
+				e.currentTarget.style.transform = "translateY(-1px)"
+				e.currentTarget.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.3)"
+				e.currentTarget.style.borderColor = "rgba(0, 122, 204, 0.4)"
+			}}
+			onMouseLeave={(e) => {
+				e.currentTarget.style.transform = "translateY(0)"
+				e.currentTarget.style.boxShadow = "0 2px 8px rgba(0, 0, 0, 0.2)"
+				e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.1)"
+			}}
 			onClick={handleClick}>
-			<div className={(!isCompact && isSelectionMode ? "pl-3 pb-3" : "pl-4") + " flex gap-3 px-3 pt-3 pb-1"}>
-				{/* Selection checkbox - only in full variant */}
-				{!isCompact && isSelectionMode && (
+			{/* Header with status and time */}
+			<div className="flex items-center justify-between mb-2">
+				<div className="flex items-center gap-2">
+					{!isCompact && isSelectionMode && (
+						<div
+							className="task-checkbox"
+							onClick={(e) => {
+								e.stopPropagation()
+							}}>
+							<Checkbox
+								checked={isSelected}
+								onCheckedChange={(checked: boolean) => onToggleSelection?.(item.id, checked === true)}
+								variant="description"
+							/>
+						</div>
+					)}
 					<div
-						className="task-checkbox mt-1"
-						onClick={(e) => {
-							e.stopPropagation()
-						}}>
-						<Checkbox
-							checked={isSelected}
-							onCheckedChange={(checked: boolean) => onToggleSelection?.(item.id, checked === true)}
-							variant="description"
-						/>
-					</div>
-				)}
+						style={{
+							width: "6px",
+							height: "6px",
+							background: "#4ade80",
+							borderRadius: "50%",
+							boxShadow: "0 0 4px rgba(74, 222, 128, 0.4)",
+						}}></div>
+					<span style={{ color: "#4ade80", fontSize: "11px", fontWeight: "500" }}>Done</span>
+				</div>
+				<span style={{ color: "#9ca3af", fontSize: "11px" }}>{new Date(item.ts).toLocaleDateString()}</span>
+			</div>
 
-				<div className="flex-1 min-w-0">
-					<div
-						className={cn(
-							"overflow-hidden whitespace-pre-wrap text-vscode-foreground text-ellipsis line-clamp-2",
-							{
-								"text-base": !isCompact,
-							},
-							!isCompact && isSelectionMode ? "mb-1" : "",
-						)}
-						data-testid="task-content"
-						{...(item.highlight ? { dangerouslySetInnerHTML: { __html: item.highlight } } : {})}>
-						{item.highlight ? undefined : item.task}
-					</div>
+			{/* Task content */}
+			<div
+				style={{
+					color: "#f3f4f6",
+					fontSize: "13px",
+					fontWeight: "400",
+					lineHeight: "1.4",
+					marginBottom: "10px",
+					display: "-webkit-box",
+					WebkitLineClamp: 2,
+					WebkitBoxOrient: "vertical",
+					overflow: "hidden",
+				}}
+				data-testid="task-content"
+				{...(item.highlight ? { dangerouslySetInnerHTML: { __html: item.highlight } } : {})}>
+				{item.highlight ? undefined : item.task}
+			</div>
+
+			{/* Workspace info */}
+			{showWorkspace && item.workspace && (
+				<div style={{ display: "flex", alignItems: "center", gap: "4px", marginBottom: "8px" }}>
+					<span className="codicon codicon-folder" style={{ color: "#6b7280", fontSize: "12px" }} />
+					<span style={{ color: "#6b7280", fontSize: "12px" }}>{item.workspace}</span>
+				</div>
+			)}
+
+			{/* Bottom metrics and actions */}
+			<div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+				<div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+					{item.totalCost && (
+						<span
+							style={{
+								color: "#fbbf24",
+								fontSize: "11px",
+								fontWeight: "600",
+								padding: "2px 6px",
+								background: "rgba(251, 191, 36, 0.1)",
+								borderRadius: "8px",
+							}}>
+							${item.totalCost.toFixed(2)}
+						</span>
+					)}
+					<span style={{ color: "#6b7280", fontSize: "10px" }}>#{item.id.slice(-6)}</span>
+				</div>
+				{!isSelectionMode && (
 					<TaskItemFooter
 						item={item}
 						variant={variant}
 						isSelectionMode={isSelectionMode}
 						onDelete={onDelete}
 					/>
-
-					{showWorkspace && item.workspace && (
-						<div className="flex flex-row gap-1 text-vscode-descriptionForeground text-xs mt-1">
-							<span className="codicon codicon-folder scale-80" />
-							<span>{item.workspace}</span>
-						</div>
-					)}
-				</div>
+				)}
 			</div>
 		</div>
 	)

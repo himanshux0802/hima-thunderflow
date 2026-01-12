@@ -73,7 +73,7 @@ describe("CloudView", () => {
 			<CloudView
 				userInfo={null}
 				isAuthenticated={false}
-				cloudApiUrl="https://app.roocode.com"
+				cloudApiUrl="https://app.ThunderflowAI .com"
 				onDone={() => {}}
 			/>,
 		)
@@ -98,7 +98,7 @@ describe("CloudView", () => {
 			<CloudView
 				userInfo={mockUserInfo}
 				isAuthenticated={true}
-				cloudApiUrl="https://app.roocode.com"
+				cloudApiUrl="https://app.ThunderflowAI .com"
 				onDone={() => {}}
 			/>,
 		)
@@ -127,7 +127,7 @@ describe("CloudView", () => {
 			<CloudView
 				userInfo={mockUserInfo}
 				isAuthenticated={true}
-				cloudApiUrl="https://app.roocode.com"
+				cloudApiUrl="https://app.ThunderflowAI .com"
 				onDone={() => {}}
 			/>,
 		)
@@ -151,7 +151,7 @@ describe("CloudView", () => {
 			<CloudView
 				userInfo={mockUserInfo}
 				isAuthenticated={true}
-				cloudApiUrl="https://app.roocode.com"
+				cloudApiUrl="https://app.ThunderflowAI .com"
 				onDone={() => {}}
 			/>,
 		)
@@ -176,7 +176,7 @@ describe("CloudView", () => {
 			<CloudView
 				userInfo={mockUserInfo}
 				isAuthenticated={true}
-				cloudApiUrl="https://app.roocode.com"
+				cloudApiUrl="https://app.ThunderflowAI .com"
 				onDone={() => {}}
 			/>,
 		)
@@ -206,7 +206,7 @@ describe("CloudView", () => {
 			<CloudView
 				userInfo={mockUserInfo}
 				isAuthenticated={true}
-				cloudApiUrl="https://app.roocode.com"
+				cloudApiUrl="https://app.ThunderflowAI .com"
 				onDone={() => {}}
 			/>,
 		)
@@ -230,7 +230,7 @@ describe("CloudView", () => {
 			<CloudView
 				userInfo={mockUserInfo}
 				isAuthenticated={true}
-				cloudApiUrl="https://app.roocode.com"
+				cloudApiUrl="https://app.ThunderflowAI .com"
 				onDone={() => {}}
 			/>,
 		)
@@ -249,14 +249,14 @@ describe("CloudView", () => {
 			<CloudView
 				userInfo={mockUserInfo}
 				isAuthenticated={true}
-				cloudApiUrl="https://staging.roocode.com"
+				cloudApiUrl="https://staging.ThunderflowAI .com"
 				onDone={() => {}}
 			/>,
 		)
 
 		// Check that the cloud URL pill is displayed with the staging URL
 		expect(screen.getByText(/Roo Code Cloud URL:/)).toBeInTheDocument()
-		expect(screen.getByText("https://staging.roocode.com")).toBeInTheDocument()
+		expect(screen.getByText("https://staging.ThunderflowAI .com")).toBeInTheDocument()
 	})
 
 	it("should display cloud URL pill for non-authenticated users when not pointing to production", () => {
@@ -264,14 +264,14 @@ describe("CloudView", () => {
 			<CloudView
 				userInfo={null}
 				isAuthenticated={false}
-				cloudApiUrl="https://dev.roocode.com"
+				cloudApiUrl="https://dev.ThunderflowAI .com"
 				onDone={() => {}}
 			/>,
 		)
 
 		// Check that the cloud URL pill is displayed even when not authenticated
 		expect(screen.getByText(/Roo Code Cloud URL:/)).toBeInTheDocument()
-		expect(screen.getByText("https://dev.roocode.com")).toBeInTheDocument()
+		expect(screen.getByText("https://dev.ThunderflowAI .com")).toBeInTheDocument()
 	})
 
 	it("should not display cloud URL pill when cloudApiUrl is undefined", () => {
@@ -298,7 +298,7 @@ describe("CloudView", () => {
 			<CloudView
 				userInfo={mockUserInfo}
 				isAuthenticated={true}
-				cloudApiUrl="https://app.roocode.com"
+				cloudApiUrl="https://app.ThunderflowAI .com"
 				onDone={() => {}}
 			/>,
 		)
@@ -330,7 +330,7 @@ describe("CloudView", () => {
 			<CloudView
 				userInfo={mockUserInfo}
 				isAuthenticated={true}
-				cloudApiUrl="https://app.roocode.com"
+				cloudApiUrl="https://app.ThunderflowAI .com"
 				onDone={() => {}}
 			/>,
 		)
@@ -357,7 +357,7 @@ describe("CloudView", () => {
 			<CloudView
 				userInfo={mockUserInfo}
 				isAuthenticated={true}
-				cloudApiUrl="https://app.roocode.com"
+				cloudApiUrl="https://app.ThunderflowAI .com"
 				onDone={() => {}}
 			/>,
 		)

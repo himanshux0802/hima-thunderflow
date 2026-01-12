@@ -506,212 +506,94 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 	}
 
 	return (
-		<Tab>
-			<TabHeader className="flex justify-between items-center">
-				<h3 className="text-vscode-foreground m-0">{t("prompts:title")}</h3>
-				<Button onClick={onDone}>{t("prompts:done")}</Button>
-			</TabHeader>
+		<div className="h-full flex flex-col bg-vscode-editor-background">
+			{/* Header */}
+			<div className="flex justify-between items-center p-4 border-b border-vscode-input-border">
+				<h2 className="text-lg font-semibold">🎭 {t("prompts:title")}</h2>
+				<Button variant="ghost" size="icon" onClick={onDone}>
+					<span className="codicon codicon-close"></span>
+				</Button>
+			</div>
 
-			<TabContent>
-				<div>
-					<div onClick={(e) => e.stopPropagation()} className="flex justify-between items-center mb-3">
-						<h3 className="text-vscode-foreground m-0">{t("prompts:modes.title")}</h3>
-						<div className="flex gap-2">
-							<StandardTooltip content={t("prompts:modes.createNewMode")}>
-								<Button variant="ghost" size="icon" onClick={openCreateModeDialog}>
-									<span className="codicon codicon-add"></span>
-								</Button>
-							</StandardTooltip>
-							<div className="relative inline-block">
-								<StandardTooltip content={t("prompts:modes.editModesConfig")}>
-									<Button
-										variant="ghost"
-										size="icon"
-										className="flex"
-										onClick={(e: React.MouseEvent) => {
-											e.preventDefault()
-											e.stopPropagation()
-											setShowConfigMenu((prev) => !prev)
-										}}
-										onBlur={() => {
-											// Add slight delay to allow menu item clicks to register
-											setTimeout(() => setShowConfigMenu(false), 200)
-										}}>
-										<span className="codicon codicon-json"></span>
-									</Button>
-								</StandardTooltip>
-								{showConfigMenu && (
-									<div
-										onClick={(e) => e.stopPropagation()}
-										onMouseDown={(e) => e.stopPropagation()}
-										className="absolute top-full right-0 w-[200px] mt-1 bg-vscode-editor-background border border-vscode-input-border rounded shadow-md z-[1000]">
-										<div
-											className="p-2 cursor-pointer text-vscode-foreground text-sm"
-											onMouseDown={(e) => {
-												e.preventDefault() // Prevent blur
-												vscode.postMessage({
-													type: "openCustomModesSettings",
-												})
-												setShowConfigMenu(false)
-											}}
-											onClick={(e) => e.preventDefault()}>
-											{t("prompts:modes.editGlobalModes")}
-										</div>
-										<div
-											className="p-2 cursor-pointer text-vscode-foreground text-sm border-t border-vscode-input-border"
-											onMouseDown={(e) => {
-												e.preventDefault() // Prevent blur
-												vscode.postMessage({
-													type: "openFile",
-													text: "./.roomodes",
-													values: {
-														create: true,
-														content: JSON.stringify({ customModes: [] }, null, 2),
-													},
-												})
-												setShowConfigMenu(false)
-											}}
-											onClick={(e) => e.preventDefault()}>
-											{t("prompts:modes.editProjectModes")}
-										</div>
-									</div>
-								)}
-							</div>
-							<StandardTooltip content={t("chat:modeSelector.marketplace")}>
-								<Button
-									variant="ghost"
-									size="icon"
-									onClick={() => {
-										window.postMessage(
-											{
-												type: "action",
-												action: "marketplaceButtonClicked",
-												values: { marketplaceTab: "mode" },
-											},
-											"*",
-										)
-									}}>
-									<span className="codicon codicon-extensions"></span>
-								</Button>
-							</StandardTooltip>
+			{/* Main Content */}
+			<div className="flex flex-1 overflow-hidden">
+				{/* Sidebar */}
+				<div className="w-48 border-r border-vscode-input-border bg-vscode-sideBar-background">
+					<div className="p-3">
+						<div className="text-sm font-semibold mb-2">📋 {t("prompts:modes.title")}</div>
+						<div className="space-y-1">
+							{modes.map((modeConfig) => (
+								<div
+									key={modeConfig.slug}
+									style={{
+										padding: "12px",
+										borderRadius: "16px",
+										background:
+											modeConfig.slug === visualMode
+												? "linear-gradient(135deg, rgb(0, 102, 170) 0%, rgb(0, 82, 140) 100%)"
+												: "linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+										border:
+											modeConfig.slug === visualMode
+												? "1px solid rgba(0, 122, 204, 0.4)"
+												: "1px solid rgba(255, 255, 255, 0.1)",
+										boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+										transition: "all 0.2s ease",
+										cursor: "pointer",
+									}}
+									onMouseEnter={(e) => {
+										e.currentTarget.style.borderColor = "rgba(0, 122, 204, 0.4)"
+										e.currentTarget.style.boxShadow =
+											"0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15)"
+									}}
+									onMouseLeave={(e) => {
+										if (modeConfig.slug === visualMode) {
+											e.currentTarget.style.borderColor = "rgba(0, 122, 204, 0.4)"
+										} else {
+											e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.1)"
+										}
+										e.currentTarget.style.boxShadow =
+											"0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)"
+									}}
+									className="text-sm"
+									onClick={() => handleModeSwitch(modeConfig)}>
+									{modeConfig.slug === visualMode ? "● " : "  "}
+									{modeConfig.name}
+								</div>
+							))}
 						</div>
+
+						<button
+							onClick={openCreateModeDialog}
+							className="w-full mt-3 text-left"
+							style={{
+								padding: "12px",
+								borderRadius: "16px",
+								background:
+									"linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+								border: "1px solid rgba(255, 255, 255, 0.1)",
+								boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+								transition: "all 0.2s ease",
+								cursor: "pointer",
+								color: "#f3f4f6",
+								fontSize: "13px",
+							}}
+							onMouseEnter={(e) => {
+								e.currentTarget.style.transform = "translateY(-1px)"
+								e.currentTarget.style.borderColor = "rgba(0, 122, 204, 0.4)"
+								e.currentTarget.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.3)"
+							}}
+							onMouseLeave={(e) => {
+								e.currentTarget.style.transform = "translateY(0)"
+								e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.1)"
+								e.currentTarget.style.boxShadow = "0 2px 8px rgba(0, 0, 0, 0.2)"
+							}}>
+							➕ {t("prompts:modes.createNewMode")}
+						</button>
 					</div>
 
-					<div className="text-sm text-vscode-descriptionForeground mb-3">
-						<Trans i18nKey="prompts:modes.createModeHelpText">
-							<VSCodeLink
-								href={buildDocLink("basic-usage/using-modes", "prompts_view_modes")}
-								style={{ display: "inline" }}
-								aria-label="Learn about using modes"></VSCodeLink>
-							<VSCodeLink
-								href={buildDocLink("features/custom-modes", "prompts_view_modes")}
-								style={{ display: "inline" }}
-								aria-label="Learn about customizing modes"></VSCodeLink>
-						</Trans>
-					</div>
-
-					<div className="flex items-center gap-1 mb-3">
-						<Popover open={open} onOpenChange={onOpenChange}>
-							<PopoverTrigger asChild>
-								<Button
-									variant="combobox"
-									role="combobox"
-									aria-expanded={open}
-									className="justify-between w-full"
-									data-testid="mode-select-trigger">
-									<div className="truncate">
-										{getCurrentMode()?.name || t("prompts:modes.selectMode")}
-									</div>
-									<ChevronDown className="opacity-50" />
-								</Button>
-							</PopoverTrigger>
-							<PopoverContent className="p-0 w-[var(--radix-popover-trigger-width)]">
-								<Command>
-									<div className="relative">
-										<CommandInput
-											ref={searchInputRef}
-											value={searchValue}
-											onValueChange={setSearchValue}
-											placeholder={t("prompts:modes.selectMode")}
-											className="h-9 mr-4"
-											data-testid="mode-search-input"
-										/>
-										{searchValue.length > 0 && (
-											<div className="absolute right-2 top-0 bottom-0 flex items-center justify-center">
-												<X
-													className="text-vscode-input-foreground opacity-50 hover:opacity-100 size-4 p-0.5 cursor-pointer"
-													onClick={onClearSearch}
-												/>
-											</div>
-										)}
-									</div>
-									<CommandList>
-										<CommandEmpty>
-											{searchValue && (
-												<div className="py-2 px-1 text-sm">
-													{t("prompts:modes.noMatchFound")}
-												</div>
-											)}
-										</CommandEmpty>
-										<CommandGroup>
-											{modes
-												.filter((modeConfig) =>
-													searchValue
-														? modeConfig.name
-																.toLowerCase()
-																.includes(searchValue.toLowerCase())
-														: true,
-												)
-												.map((modeConfig) => (
-													<CommandItem
-														key={modeConfig.slug}
-														value={modeConfig.slug}
-														onSelect={() => {
-															handleModeSwitch(modeConfig)
-															setOpen(false)
-														}}
-														data-testid={`mode-option-${modeConfig.slug}`}>
-														<div className="flex items-center justify-between w-full">
-															<span
-																style={{
-																	whiteSpace: "nowrap",
-																	overflow: "hidden",
-																	textOverflow: "ellipsis",
-																	flex: 2,
-																	minWidth: 0,
-																}}>
-																{modeConfig.name}
-															</span>
-															<span
-																className="text-foreground"
-																style={{
-																	whiteSpace: "nowrap",
-																	overflow: "hidden",
-																	textOverflow: "ellipsis",
-																	direction: "rtl",
-																	textAlign: "right",
-																	flex: 1,
-																	minWidth: 0,
-																	marginLeft: "0.5em",
-																}}>
-																{modeConfig.slug}
-															</span>
-														</div>
-													</CommandItem>
-												))}
-										</CommandGroup>
-									</CommandList>
-								</Command>
-							</PopoverContent>
-						</Popover>
-					</div>
-					{/* API Configuration - Moved Here */}
-					<div className="mb-3">
-						<div className="font-bold mb-1">{t("prompts:apiConfiguration.title")}</div>
-						<div className="text-sm text-vscode-descriptionForeground mb-2">
-							{t("prompts:apiConfiguration.select")}
-						</div>
-						<div className="mb-2">
+					<div className="border-t border-vscode-input-border p-3">
+						<div className="text-sm font-semibold mb-2">🔧 {t("prompts:apiConfiguration.title")}</div>
+						<div className="space-y-1 text-sm">
 							<Select
 								value={currentApiConfigName}
 								onValueChange={(value) => {
@@ -720,7 +602,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 										text: value,
 									})
 								}}>
-								<SelectTrigger className="w-full">
+								<SelectTrigger className="w-full text-xs">
 									<SelectValue placeholder={t("settings:common.select")} />
 								</SelectTrigger>
 								<SelectContent>
@@ -735,448 +617,1017 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 					</div>
 				</div>
 
-				{/* Name section */}
-				<div className="mb-5">
-					{/* Only show name and delete for custom modes */}
-					{visualMode && findModeBySlug(visualMode, customModes) && (
-						<div className="flex gap-3 mb-4">
-							<div className="flex-1">
-								<div className="font-bold mb-1">{t("prompts:createModeDialog.name.label")}</div>
-								<div className="flex gap-2">
-									<Input
-										type="text"
-										value={
-											currentEditingModeSlug === visualMode
-												? localModeName
-												: (getModeProperty(findModeBySlug(visualMode, customModes), "name") ??
-													"")
-										}
-										onFocus={() => {
-											const customMode = findModeBySlug(visualMode, customModes)
-											if (customMode) {
-												setCurrentEditingModeSlug(visualMode)
-												setLocalModeName(customMode.name)
-											}
-										}}
-										onChange={(e) => {
-											const newName = e.target.value
-											// Allow users to type freely, including emptying the field
-											setLocalModeName(newName)
-										}}
-										onBlur={() => {
-											const customMode = findModeBySlug(visualMode, customModes)
-											if (customMode) {
-												const trimmedName = localModeName.trim()
-												// Only update if the name is not empty
-												if (trimmedName) {
-													updateCustomMode(visualMode, {
-														...customMode,
-														name: trimmedName,
-														source: customMode.source || "global",
+				{/* Main Panel */}
+				<div className="flex-1 p-4 overflow-y-auto">
+					<div>
+						<div onClick={(e) => e.stopPropagation()} className="flex justify-between items-center mb-3">
+							<h3 className="text-vscode-foreground m-0">{t("prompts:modes.title")}</h3>
+							<div className="flex gap-2">
+								<StandardTooltip content={t("prompts:modes.createNewMode")}>
+									<Button variant="ghost" size="icon" onClick={openCreateModeDialog}>
+										<span className="codicon codicon-add"></span>
+									</Button>
+								</StandardTooltip>
+								<div className="relative inline-block">
+									<StandardTooltip content={t("prompts:modes.editModesConfig")}>
+										<Button
+											variant="ghost"
+											size="icon"
+											className="flex"
+											onClick={(e: React.MouseEvent) => {
+												e.preventDefault()
+												e.stopPropagation()
+												setShowConfigMenu((prev) => !prev)
+											}}
+											onBlur={() => {
+												// Add slight delay to allow menu item clicks to register
+												setTimeout(() => setShowConfigMenu(false), 200)
+											}}>
+											<span className="codicon codicon-json"></span>
+										</Button>
+									</StandardTooltip>
+									{showConfigMenu && (
+										<div
+											onClick={(e) => e.stopPropagation()}
+											onMouseDown={(e) => e.stopPropagation()}
+											className="absolute top-full right-0 w-[200px] mt-1 bg-vscode-editor-background border border-vscode-input-border rounded shadow-md z-[1000]">
+											<div
+												className="p-2 cursor-pointer text-vscode-foreground text-sm"
+												onMouseDown={(e) => {
+													e.preventDefault() // Prevent blur
+													vscode.postMessage({
+														type: "openCustomModesSettings",
 													})
-												} else {
-													// Revert to the original name if empty
+													setShowConfigMenu(false)
+												}}
+												onClick={(e) => e.preventDefault()}>
+												{t("prompts:modes.editGlobalModes")}
+											</div>
+											<div
+												className="p-2 cursor-pointer text-vscode-foreground text-sm border-t border-vscode-input-border"
+												onMouseDown={(e) => {
+													e.preventDefault() // Prevent blur
+													vscode.postMessage({
+														type: "openFile",
+														text: "./.roomodes",
+														values: {
+															create: true,
+															content: JSON.stringify({ customModes: [] }, null, 2),
+														},
+													})
+													setShowConfigMenu(false)
+												}}
+												onClick={(e) => e.preventDefault()}>
+												{t("prompts:modes.editProjectModes")}
+											</div>
+										</div>
+									)}
+								</div>
+								<StandardTooltip content={t("chat:modeSelector.marketplace")}>
+									<Button
+										variant="ghost"
+										size="icon"
+										onClick={() => {
+											window.postMessage(
+												{
+													type: "action",
+													action: "marketplaceButtonClicked",
+													values: { marketplaceTab: "mode" },
+												},
+												"*",
+											)
+										}}>
+										<span className="codicon codicon-extensions"></span>
+									</Button>
+								</StandardTooltip>
+							</div>
+						</div>
+
+						<div className="text-sm text-vscode-descriptionForeground mb-3">
+							<Trans i18nKey="prompts:modes.createModeHelpText">
+								<VSCodeLink
+									href={buildDocLink("basic-usage/using-modes", "prompts_view_modes")}
+									style={{ display: "inline" }}
+									aria-label="Learn about using modes"></VSCodeLink>
+								<VSCodeLink
+									href={buildDocLink("features/custom-modes", "prompts_view_modes")}
+									style={{ display: "inline" }}
+									aria-label="Learn about customizing modes"></VSCodeLink>
+							</Trans>
+						</div>
+
+						<div className="flex items-center gap-1 mb-3">
+							<Popover open={open} onOpenChange={onOpenChange}>
+								<PopoverTrigger asChild>
+									<Button
+										variant="combobox"
+										role="combobox"
+										aria-expanded={open}
+										className="justify-between w-full"
+										data-testid="mode-select-trigger">
+										<div className="truncate">
+											{getCurrentMode()?.name || t("prompts:modes.selectMode")}
+										</div>
+										<ChevronDown className="opacity-50" />
+									</Button>
+								</PopoverTrigger>
+								<PopoverContent className="p-0 w-[var(--radix-popover-trigger-width)]">
+									<Command>
+										<div className="relative">
+											<CommandInput
+												ref={searchInputRef}
+												value={searchValue}
+												onValueChange={setSearchValue}
+												placeholder={t("prompts:modes.selectMode")}
+												className="h-9 mr-4"
+												data-testid="mode-search-input"
+											/>
+											{searchValue.length > 0 && (
+												<div className="absolute right-2 top-0 bottom-0 flex items-center justify-center">
+													<X
+														className="text-vscode-input-foreground opacity-50 hover:opacity-100 size-4 p-0.5 cursor-pointer"
+														onClick={onClearSearch}
+													/>
+												</div>
+											)}
+										</div>
+										<CommandList>
+											<CommandEmpty>
+												{searchValue && (
+													<div className="py-2 px-1 text-sm">
+														{t("prompts:modes.noMatchFound")}
+													</div>
+												)}
+											</CommandEmpty>
+											<CommandGroup>
+												{modes
+													.filter((modeConfig) =>
+														searchValue
+															? modeConfig.name
+																	.toLowerCase()
+																	.includes(searchValue.toLowerCase())
+															: true,
+													)
+													.map((modeConfig) => (
+														<CommandItem
+															key={modeConfig.slug}
+															value={modeConfig.slug}
+															onSelect={() => {
+																handleModeSwitch(modeConfig)
+																setOpen(false)
+															}}
+															data-testid={`mode-option-${modeConfig.slug}`}>
+															<div className="flex items-center justify-between w-full">
+																<span
+																	style={{
+																		whiteSpace: "nowrap",
+																		overflow: "hidden",
+																		textOverflow: "ellipsis",
+																		flex: 2,
+																		minWidth: 0,
+																	}}>
+																	{modeConfig.name}
+																</span>
+																<span
+																	className="text-foreground"
+																	style={{
+																		whiteSpace: "nowrap",
+																		overflow: "hidden",
+																		textOverflow: "ellipsis",
+																		direction: "rtl",
+																		textAlign: "right",
+																		flex: 1,
+																		minWidth: 0,
+																		marginLeft: "0.5em",
+																	}}>
+																	{modeConfig.slug}
+																</span>
+															</div>
+														</CommandItem>
+													))}
+											</CommandGroup>
+										</CommandList>
+									</Command>
+								</PopoverContent>
+							</Popover>
+						</div>
+						{/* API Configuration - Moved Here */}
+						<div className="mb-3">
+							<div className="font-bold mb-1">{t("prompts:apiConfiguration.title")}</div>
+							<div className="text-sm text-vscode-descriptionForeground mb-2">
+								{t("prompts:apiConfiguration.select")}
+							</div>
+							<div className="mb-2">
+								<Select
+									value={currentApiConfigName}
+									onValueChange={(value) => {
+										vscode.postMessage({
+											type: "loadApiConfiguration",
+											text: value,
+										})
+									}}>
+									<SelectTrigger className="w-full">
+										<SelectValue placeholder={t("settings:common.select")} />
+									</SelectTrigger>
+									<SelectContent>
+										{(listApiConfigMeta || []).map((config) => (
+											<SelectItem key={config.id} value={config.name}>
+												{config.name}
+											</SelectItem>
+										))}
+									</SelectContent>
+								</Select>
+							</div>
+						</div>
+					</div>
+
+					{/* Name section */}
+					<div className="mb-5">
+						{/* Only show name and delete for custom modes */}
+						{visualMode && findModeBySlug(visualMode, customModes) && (
+							<div
+								className="flex gap-3 mb-4"
+								style={{
+									padding: "12px",
+									borderRadius: "16px",
+									background:
+										"linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+									border: "1px solid rgba(255, 255, 255, 0.1)",
+									boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+								}}>
+								<div className="flex-1">
+									<div className="font-bold mb-1">{t("prompts:createModeDialog.name.label")}</div>
+									<div className="flex gap-2">
+										<Input
+											type="text"
+											value={
+												currentEditingModeSlug === visualMode
+													? localModeName
+													: (getModeProperty(
+															findModeBySlug(visualMode, customModes),
+															"name",
+														) ?? "")
+											}
+											onFocus={() => {
+												const customMode = findModeBySlug(visualMode, customModes)
+												if (customMode) {
+													setCurrentEditingModeSlug(visualMode)
 													setLocalModeName(customMode.name)
 												}
-											}
-											// Clear the editing state
-											setCurrentEditingModeSlug(null)
-										}}
-										className="w-full"
-									/>
-									<StandardTooltip content={t("prompts:createModeDialog.deleteMode")}>
+											}}
+											onChange={(e) => {
+												const newName = e.target.value
+												// Allow users to type freely, including emptying the field
+												setLocalModeName(newName)
+											}}
+											onBlur={() => {
+												const customMode = findModeBySlug(visualMode, customModes)
+												if (customMode) {
+													const trimmedName = localModeName.trim()
+													// Only update if the name is not empty
+													if (trimmedName) {
+														updateCustomMode(visualMode, {
+															...customMode,
+															name: trimmedName,
+															source: customMode.source || "global",
+														})
+													} else {
+														// Revert to the original name if empty
+														setLocalModeName(customMode.name)
+													}
+												}
+												// Clear the editing state
+												setCurrentEditingModeSlug(null)
+											}}
+											className="w-full"
+										/>
+										<StandardTooltip content={t("prompts:createModeDialog.deleteMode")}>
+											<Button
+												variant="ghost"
+												size="icon"
+												onClick={() => {
+													const customMode = findModeBySlug(visualMode, customModes)
+													if (customMode) {
+														setModeToDelete({
+															slug: customMode.slug,
+															name: customMode.name,
+															source: customMode.source || "global",
+														})
+														// First check if rules folder exists
+														vscode.postMessage({
+															type: "deleteCustomMode",
+															slug: customMode.slug,
+															checkOnly: true,
+														})
+													}
+												}}>
+												<span className="codicon codicon-trash"></span>
+											</Button>
+										</StandardTooltip>
+									</div>
+								</div>
+							</div>
+						)}
+
+						{/* Role Definition section */}
+						<div
+							className="mb-4"
+							style={{
+								padding: "12px",
+								borderRadius: "16px",
+								background:
+									"linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+								border: "1px solid rgba(255, 255, 255, 0.1)",
+								boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+							}}>
+							<div className="flex justify-between items-center mb-1">
+								<div className="font-bold">{t("prompts:roleDefinition.title")}</div>
+								{!findModeBySlug(visualMode, customModes) && (
+									<StandardTooltip content={t("prompts:roleDefinition.resetToDefault")}>
 										<Button
 											variant="ghost"
 											size="icon"
 											onClick={() => {
-												const customMode = findModeBySlug(visualMode, customModes)
-												if (customMode) {
-													setModeToDelete({
-														slug: customMode.slug,
-														name: customMode.name,
-														source: customMode.source || "global",
-													})
-													// First check if rules folder exists
-													vscode.postMessage({
-														type: "deleteCustomMode",
-														slug: customMode.slug,
-														checkOnly: true,
-													})
+												const currentMode = getCurrentMode()
+												if (currentMode?.slug) {
+													handleAgentReset(currentMode.slug, "roleDefinition")
 												}
-											}}>
-											<span className="codicon codicon-trash"></span>
-										</Button>
-									</StandardTooltip>
-								</div>
-							</div>
-						</div>
-					)}
-
-					{/* Role Definition section */}
-					<div className="mb-4">
-						<div className="flex justify-between items-center mb-1">
-							<div className="font-bold">{t("prompts:roleDefinition.title")}</div>
-							{!findModeBySlug(visualMode, customModes) && (
-								<StandardTooltip content={t("prompts:roleDefinition.resetToDefault")}>
-									<Button
-										variant="ghost"
-										size="icon"
-										onClick={() => {
-											const currentMode = getCurrentMode()
-											if (currentMode?.slug) {
-												handleAgentReset(currentMode.slug, "roleDefinition")
-											}
-										}}
-										data-testid="role-definition-reset">
-										<span className="codicon codicon-discard"></span>
-									</Button>
-								</StandardTooltip>
-							)}
-						</div>
-						<div className="text-sm text-vscode-descriptionForeground mb-2">
-							{t("prompts:roleDefinition.description")}
-						</div>
-						<VSCodeTextArea
-							resize="vertical"
-							value={(() => {
-								const customMode = findModeBySlug(visualMode, customModes)
-								const prompt = customModePrompts?.[visualMode] as PromptComponent
-								return (
-									customMode?.roleDefinition ??
-									prompt?.roleDefinition ??
-									getRoleDefinition(visualMode)
-								)
-							})()}
-							onChange={(e) => {
-								const value =
-									(e as unknown as CustomEvent)?.detail?.target?.value ??
-									((e as any).target as HTMLTextAreaElement).value
-								const customMode = findModeBySlug(visualMode, customModes)
-								if (customMode) {
-									// For custom modes, update the JSON file
-									updateCustomMode(visualMode, {
-										...customMode,
-										roleDefinition: value.trim() || "",
-										source: customMode.source || "global",
-									})
-								} else {
-									// For built-in modes, update the prompts
-									updateAgentPrompt(visualMode, {
-										roleDefinition: value.trim() || undefined,
-									})
-								}
-							}}
-							className="w-full"
-							rows={5}
-							data-testid={`${getCurrentMode()?.slug || "code"}-prompt-textarea`}
-						/>
-					</div>
-
-					{/* Description section */}
-					<div className="mb-4">
-						<div className="flex justify-between items-center mb-1">
-							<div className="font-bold">{t("prompts:description.title")}</div>
-							{!findModeBySlug(visualMode, customModes) && (
-								<StandardTooltip content={t("prompts:description.resetToDefault")}>
-									<Button
-										variant="ghost"
-										size="icon"
-										onClick={() => {
-											const currentMode = getCurrentMode()
-											if (currentMode?.slug) {
-												handleAgentReset(currentMode.slug, "description")
-											}
-										}}
-										data-testid="description-reset">
-										<span className="codicon codicon-discard"></span>
-									</Button>
-								</StandardTooltip>
-							)}
-						</div>
-						<div className="text-sm text-vscode-descriptionForeground mb-2">
-							{t("prompts:description.description")}
-						</div>
-						<VSCodeTextField
-							value={(() => {
-								const customMode = findModeBySlug(visualMode, customModes)
-								const prompt = customModePrompts?.[visualMode] as PromptComponent
-								return customMode?.description ?? prompt?.description ?? getDescription(visualMode)
-							})()}
-							onChange={(e) => {
-								const value =
-									(e as unknown as CustomEvent)?.detail?.target?.value ??
-									((e as any).target as HTMLTextAreaElement).value
-								const customMode = findModeBySlug(visualMode, customModes)
-								if (customMode) {
-									// For custom modes, update the JSON file
-									updateCustomMode(visualMode, {
-										...customMode,
-										description: value.trim() || undefined,
-										source: customMode.source || "global",
-									})
-								} else {
-									// For built-in modes, update the prompts
-									updateAgentPrompt(visualMode, {
-										description: value.trim() || undefined,
-									})
-								}
-							}}
-							className="w-full"
-							data-testid={`${getCurrentMode()?.slug || "code"}-description-textfield`}
-						/>
-					</div>
-
-					{/* When to Use section */}
-					<div className="mb-4">
-						<div className="flex justify-between items-center mb-1">
-							<div className="font-bold">{t("prompts:whenToUse.title")}</div>
-							{!findModeBySlug(visualMode, customModes) && (
-								<StandardTooltip content={t("prompts:whenToUse.resetToDefault")}>
-									<Button
-										variant="ghost"
-										size="icon"
-										onClick={() => {
-											const currentMode = getCurrentMode()
-											if (currentMode?.slug) {
-												handleAgentReset(currentMode.slug, "whenToUse")
-											}
-										}}
-										data-testid="when-to-use-reset">
-										<span className="codicon codicon-discard"></span>
-									</Button>
-								</StandardTooltip>
-							)}
-						</div>
-						<div className="text-sm text-vscode-descriptionForeground mb-2">
-							{t("prompts:whenToUse.description")}
-						</div>
-						<VSCodeTextArea
-							resize="vertical"
-							value={(() => {
-								const customMode = findModeBySlug(visualMode, customModes)
-								const prompt = customModePrompts?.[visualMode] as PromptComponent
-								return customMode?.whenToUse ?? prompt?.whenToUse ?? getWhenToUse(visualMode)
-							})()}
-							onChange={(e) => {
-								const value =
-									(e as unknown as CustomEvent)?.detail?.target?.value ??
-									((e as any).target as HTMLTextAreaElement).value
-								const customMode = findModeBySlug(visualMode, customModes)
-								if (customMode) {
-									// For custom modes, update the JSON file
-									updateCustomMode(visualMode, {
-										...customMode,
-										whenToUse: value.trim() || undefined,
-										source: customMode.source || "global",
-									})
-								} else {
-									// For built-in modes, update the prompts
-									updateAgentPrompt(visualMode, {
-										whenToUse: value.trim() || undefined,
-									})
-								}
-							}}
-							className="w-full"
-							rows={4}
-							data-testid={`${getCurrentMode()?.slug || "code"}-when-to-use-textarea`}
-						/>
-					</div>
-
-					{/* Mode settings */}
-					<>
-						{/* Show tools for all modes */}
-						<div className="mb-4">
-							<div className="flex justify-between items-center mb-1">
-								<div className="font-bold">{t("prompts:tools.title")}</div>
-								{findModeBySlug(visualMode, customModes) && (
-									<StandardTooltip
-										content={
-											isToolsEditMode
-												? t("prompts:tools.doneEditing")
-												: t("prompts:tools.editTools")
-										}>
-										<Button
-											variant="ghost"
-											size="icon"
-											onClick={() => setIsToolsEditMode(!isToolsEditMode)}>
-											<span
-												className={`codicon codicon-${isToolsEditMode ? "check" : "edit"}`}></span>
+											}}
+											data-testid="role-definition-reset">
+											<span className="codicon codicon-discard"></span>
 										</Button>
 									</StandardTooltip>
 								)}
 							</div>
-							{!findModeBySlug(visualMode, customModes) && (
-								<div className="text-sm text-vscode-descriptionForeground mb-2">
-									{t("prompts:tools.builtInModesText")}
-								</div>
-							)}
-							{isToolsEditMode && findModeBySlug(visualMode, customModes) ? (
-								<div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-2">
-									{availableGroups.map((group) => {
-										const currentMode = getCurrentMode()
-										const isCustomMode = findModeBySlug(visualMode, customModes)
-										const customMode = isCustomMode
-										const isGroupEnabled = isCustomMode
-											? customMode?.groups?.some((g) => getGroupName(g) === group)
-											: currentMode?.groups?.some((g) => getGroupName(g) === group)
+							<div className="text-sm text-vscode-descriptionForeground mb-2">
+								{t("prompts:roleDefinition.description")}
+							</div>
+							<VSCodeTextArea
+								resize="vertical"
+								value={(() => {
+									const customMode = findModeBySlug(visualMode, customModes)
+									const prompt = customModePrompts?.[visualMode] as PromptComponent
+									return (
+										customMode?.roleDefinition ??
+										prompt?.roleDefinition ??
+										getRoleDefinition(visualMode)
+									)
+								})()}
+								onChange={(e) => {
+									const value =
+										(e as unknown as CustomEvent)?.detail?.target?.value ??
+										((e as any).target as HTMLTextAreaElement).value
+									const customMode = findModeBySlug(visualMode, customModes)
+									if (customMode) {
+										// For custom modes, update the JSON file
+										updateCustomMode(visualMode, {
+											...customMode,
+											roleDefinition: value.trim() || "",
+											source: customMode.source || "global",
+										})
+									} else {
+										// For built-in modes, update the prompts
+										updateAgentPrompt(visualMode, {
+											roleDefinition: value.trim() || undefined,
+										})
+									}
+								}}
+								className="w-full"
+								rows={5}
+								data-testid={`${getCurrentMode()?.slug || "code"}-prompt-textarea`}
+							/>
+						</div>
 
-										return (
-											<VSCodeCheckbox
-												key={group}
-												checked={isGroupEnabled}
-												onChange={handleGroupChange(group, Boolean(isCustomMode), customMode)}
-												disabled={!isCustomMode}>
-												{t(`prompts:tools.toolNames.${group}`)}
-												{group === "edit" && (
-													<div className="text-xs text-vscode-descriptionForeground mt-0.5">
-														{t("prompts:tools.allowedFiles")}{" "}
-														{(() => {
-															const currentMode = getCurrentMode()
-															const editGroup = currentMode?.groups?.find(
-																(g) =>
-																	Array.isArray(g) &&
-																	g[0] === "edit" &&
-																	g[1]?.fileRegex,
-															)
-															if (!Array.isArray(editGroup)) return t("prompts:allFiles")
-															return (
-																editGroup[1].description ||
-																`/${editGroup[1].fileRegex}/`
-															)
-														})()}
-													</div>
-												)}
-											</VSCodeCheckbox>
-										)
-									})}
-								</div>
-							) : (
-								<div className="text-sm text-vscode-foreground mb-2 leading-relaxed">
-									{(() => {
-										const currentMode = getCurrentMode()
-										const enabledGroups = currentMode?.groups || []
-
-										// If there are no enabled groups, display translated "None"
-										if (enabledGroups.length === 0) {
-											return t("prompts:tools.noTools")
-										}
-
-										return enabledGroups
-											.map((group) => {
-												const groupName = getGroupName(group)
-												const displayName = t(`prompts:tools.toolNames.${groupName}`)
-												if (Array.isArray(group) && group[1]?.fileRegex) {
-													const description =
-														group[1].description || `/${group[1].fileRegex}/`
-													return `${displayName} (${description})`
+						{/* Description section */}
+						<div
+							className="mb-4"
+							style={{
+								padding: "12px",
+								borderRadius: "16px",
+								background:
+									"linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+								border: "1px solid rgba(255, 255, 255, 0.1)",
+								boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+							}}>
+							<div className="flex justify-between items-center mb-1">
+								<div className="font-bold">{t("prompts:description.title")}</div>
+								{!findModeBySlug(visualMode, customModes) && (
+									<StandardTooltip content={t("prompts:description.resetToDefault")}>
+										<Button
+											variant="ghost"
+											size="icon"
+											onClick={() => {
+												const currentMode = getCurrentMode()
+												if (currentMode?.slug) {
+													handleAgentReset(currentMode.slug, "description")
 												}
-												return displayName
+											}}
+											data-testid="description-reset">
+											<span className="codicon codicon-discard"></span>
+										</Button>
+									</StandardTooltip>
+								)}
+							</div>
+							<div className="text-sm text-vscode-descriptionForeground mb-2">
+								{t("prompts:description.description")}
+							</div>
+							<VSCodeTextField
+								value={(() => {
+									const customMode = findModeBySlug(visualMode, customModes)
+									const prompt = customModePrompts?.[visualMode] as PromptComponent
+									return customMode?.description ?? prompt?.description ?? getDescription(visualMode)
+								})()}
+								onChange={(e) => {
+									const value =
+										(e as unknown as CustomEvent)?.detail?.target?.value ??
+										((e as any).target as HTMLTextAreaElement).value
+									const customMode = findModeBySlug(visualMode, customModes)
+									if (customMode) {
+										// For custom modes, update the JSON file
+										updateCustomMode(visualMode, {
+											...customMode,
+											description: value.trim() || undefined,
+											source: customMode.source || "global",
+										})
+									} else {
+										// For built-in modes, update the prompts
+										updateAgentPrompt(visualMode, {
+											description: value.trim() || undefined,
+										})
+									}
+								}}
+								className="w-full"
+								data-testid={`${getCurrentMode()?.slug || "code"}-description-textfield`}
+							/>
+						</div>
+
+						{/* When to Use section */}
+						<div
+							className="mb-4"
+							style={{
+								padding: "12px",
+								borderRadius: "16px",
+								background:
+									"linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+								border: "1px solid rgba(255, 255, 255, 0.1)",
+								boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+							}}>
+							<div className="flex justify-between items-center mb-1">
+								<div className="font-bold">{t("prompts:whenToUse.title")}</div>
+								{!findModeBySlug(visualMode, customModes) && (
+									<StandardTooltip content={t("prompts:whenToUse.resetToDefault")}>
+										<Button
+											variant="ghost"
+											size="icon"
+											onClick={() => {
+												const currentMode = getCurrentMode()
+												if (currentMode?.slug) {
+													handleAgentReset(currentMode.slug, "whenToUse")
+												}
+											}}
+											data-testid="when-to-use-reset">
+											<span className="codicon codicon-discard"></span>
+										</Button>
+									</StandardTooltip>
+								)}
+							</div>
+							<div className="text-sm text-vscode-descriptionForeground mb-2">
+								{t("prompts:whenToUse.description")}
+							</div>
+							<VSCodeTextArea
+								resize="vertical"
+								value={(() => {
+									const customMode = findModeBySlug(visualMode, customModes)
+									const prompt = customModePrompts?.[visualMode] as PromptComponent
+									return customMode?.whenToUse ?? prompt?.whenToUse ?? getWhenToUse(visualMode)
+								})()}
+								onChange={(e) => {
+									const value =
+										(e as unknown as CustomEvent)?.detail?.target?.value ??
+										((e as any).target as HTMLTextAreaElement).value
+									const customMode = findModeBySlug(visualMode, customModes)
+									if (customMode) {
+										// For custom modes, update the JSON file
+										updateCustomMode(visualMode, {
+											...customMode,
+											whenToUse: value.trim() || undefined,
+											source: customMode.source || "global",
+										})
+									} else {
+										// For built-in modes, update the prompts
+										updateAgentPrompt(visualMode, {
+											whenToUse: value.trim() || undefined,
+										})
+									}
+								}}
+								className="w-full"
+								rows={4}
+								data-testid={`${getCurrentMode()?.slug || "code"}-when-to-use-textarea`}
+							/>
+						</div>
+
+						{/* Mode settings */}
+						<>
+							{/* Show tools for all modes */}
+							<div
+								className="mb-4"
+								style={{
+									padding: "12px",
+									borderRadius: "16px",
+									background:
+										"linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+									border: "1px solid rgba(255, 255, 255, 0.1)",
+									boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+								}}>
+								<div className="flex justify-between items-center mb-1">
+									<div className="font-bold">{t("prompts:tools.title")}</div>
+									{findModeBySlug(visualMode, customModes) && (
+										<StandardTooltip
+											content={
+												isToolsEditMode
+													? t("prompts:tools.doneEditing")
+													: t("prompts:tools.editTools")
+											}>
+											<Button
+												variant="ghost"
+												size="icon"
+												onClick={() => setIsToolsEditMode(!isToolsEditMode)}>
+												<span
+													className={`codicon codicon-${isToolsEditMode ? "check" : "edit"}`}></span>
+											</Button>
+										</StandardTooltip>
+									)}
+								</div>
+								{!findModeBySlug(visualMode, customModes) && (
+									<div className="text-sm text-vscode-descriptionForeground mb-2">
+										{t("prompts:tools.builtInModesText")}
+									</div>
+								)}
+								{isToolsEditMode && findModeBySlug(visualMode, customModes) ? (
+									<div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-2">
+										{availableGroups.map((group) => {
+											const currentMode = getCurrentMode()
+											const isCustomMode = findModeBySlug(visualMode, customModes)
+											const customMode = isCustomMode
+											const isGroupEnabled = isCustomMode
+												? customMode?.groups?.some((g) => getGroupName(g) === group)
+												: currentMode?.groups?.some((g) => getGroupName(g) === group)
+
+											return (
+												<VSCodeCheckbox
+													key={group}
+													checked={isGroupEnabled}
+													onChange={handleGroupChange(
+														group,
+														Boolean(isCustomMode),
+														customMode,
+													)}
+													disabled={!isCustomMode}>
+													{t(`prompts:tools.toolNames.${group}`)}
+													{group === "edit" && (
+														<div className="text-xs text-vscode-descriptionForeground mt-0.5">
+															{t("prompts:tools.allowedFiles")}{" "}
+															{(() => {
+																const currentMode = getCurrentMode()
+																const editGroup = currentMode?.groups?.find(
+																	(g) =>
+																		Array.isArray(g) &&
+																		g[0] === "edit" &&
+																		g[1]?.fileRegex,
+																)
+																if (!Array.isArray(editGroup))
+																	return t("prompts:allFiles")
+																return (
+																	editGroup[1].description ||
+																	`/${editGroup[1].fileRegex}/`
+																)
+															})()}
+														</div>
+													)}
+												</VSCodeCheckbox>
+											)
+										})}
+									</div>
+								) : (
+									<div className="text-sm text-vscode-foreground mb-2 leading-relaxed">
+										{(() => {
+											const currentMode = getCurrentMode()
+											const enabledGroups = currentMode?.groups || []
+
+											// If there are no enabled groups, display translated "None"
+											if (enabledGroups.length === 0) {
+												return t("prompts:tools.noTools")
+											}
+
+											return enabledGroups
+												.map((group) => {
+													const groupName = getGroupName(group)
+													const displayName = t(`prompts:tools.toolNames.${groupName}`)
+													if (Array.isArray(group) && group[1]?.fileRegex) {
+														const description =
+															group[1].description || `/${group[1].fileRegex}/`
+														return `${displayName} (${description})`
+													}
+													return displayName
+												})
+												.join(", ")
+										})()}
+									</div>
+								)}
+							</div>
+						</>
+
+						{/* Role definition for both built-in and custom modes */}
+						<div
+							className="mb-2"
+							style={{
+								padding: "12px",
+								borderRadius: "16px",
+								background:
+									"linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+								border: "1px solid rgba(255, 255, 255, 0.1)",
+								boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+							}}>
+							<div className="flex justify-between items-center mb-1">
+								<div className="font-bold">{t("prompts:customInstructions.title")}</div>
+								{!findModeBySlug(visualMode, customModes) && (
+									<StandardTooltip content={t("prompts:customInstructions.resetToDefault")}>
+										<Button
+											variant="ghost"
+											size="icon"
+											onClick={() => {
+												const currentMode = getCurrentMode()
+												if (currentMode?.slug) {
+													handleAgentReset(currentMode.slug, "customInstructions")
+												}
+											}}
+											data-testid="custom-instructions-reset">
+											<span className="codicon codicon-discard"></span>
+										</Button>
+									</StandardTooltip>
+								)}
+							</div>
+							<div className="text-[13px] text-vscode-descriptionForeground mb-2">
+								{t("prompts:customInstructions.description", {
+									modeName: getCurrentMode()?.name || "Code",
+								})}
+							</div>
+							<VSCodeTextArea
+								resize="vertical"
+								value={(() => {
+									const customMode = findModeBySlug(visualMode, customModes)
+									const prompt = customModePrompts?.[visualMode] as PromptComponent
+									return (
+										customMode?.customInstructions ??
+										prompt?.customInstructions ??
+										getCustomInstructions(mode, customModes)
+									)
+								})()}
+								onChange={(e) => {
+									const value =
+										(e as unknown as CustomEvent)?.detail?.target?.value ??
+										((e as any).target as HTMLTextAreaElement).value
+									const customMode = findModeBySlug(visualMode, customModes)
+									if (customMode) {
+										// For custom modes, update the JSON file
+										updateCustomMode(visualMode, {
+											...customMode,
+											// Preserve empty string; only treat null/undefined as unset
+											customInstructions: value ?? undefined,
+											source: customMode.source || "global",
+										})
+									} else {
+										// For built-in modes, update the prompts
+										const existingPrompt = customModePrompts?.[visualMode] as PromptComponent
+										updateAgentPrompt(visualMode, {
+											...existingPrompt,
+											customInstructions: value.trim(),
+										})
+									}
+								}}
+								rows={10}
+								className="w-full"
+								data-testid={`${getCurrentMode()?.slug || "code"}-custom-instructions-textarea`}
+							/>
+							<div className="text-xs text-vscode-descriptionForeground mt-1.5">
+								<Trans
+									i18nKey="prompts:customInstructions.loadFromFile"
+									values={{
+										mode: getCurrentMode()?.name || "Code",
+										slug: getCurrentMode()?.slug || "code",
+									}}
+									components={{
+										span: (
+											<span
+												className="text-vscode-textLink-foreground cursor-pointer underline"
+												onClick={() => {
+													const currentMode = getCurrentMode()
+													if (!currentMode) return
+
+													// Open or create an empty file
+													vscode.postMessage({
+														type: "openFile",
+														text: `./.roo/rules-${currentMode.slug}/rules.md`,
+														values: {
+															create: true,
+															content: "",
+														},
+													})
+												}}
+											/>
+										),
+										"0": (
+											<VSCodeLink
+												href={buildDocLink(
+													"features/custom-instructions#global-rules-directory",
+													"prompts_mode_specific_global_rules",
+												)}
+												style={{ display: "inline" }}
+												aria-label="Learn about global custom instructions for modes"
+											/>
+										),
+									}}
+								/>
+							</div>
+						</div>
+					</div>
+
+					<div className="pb-4 border-b border-vscode-input-border">
+						<div className="flex gap-2 mb-4">
+							<button
+								onClick={() => {
+									const currentMode = getCurrentMode()
+									if (currentMode) {
+										vscode.postMessage({
+											type: "getSystemPrompt",
+											mode: currentMode.slug,
+										})
+									}
+								}}
+								data-testid="preview-prompt-button"
+								style={{
+									padding: "8px 16px",
+									borderRadius: "8px",
+									background: "linear-gradient(135deg, rgb(0, 102, 170) 0%, rgb(0, 82, 140) 100%)",
+									border: "1px solid rgba(0, 122, 204, 0.4)",
+									boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)",
+									transition: "all 0.2s ease",
+									cursor: "pointer",
+									color: "#f3f4f6",
+									fontSize: "13px",
+									fontWeight: "500",
+								}}
+								onMouseEnter={(e) => {
+									e.currentTarget.style.boxShadow =
+										"0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15)"
+									e.currentTarget.style.transform = "translateY(-1px)"
+								}}
+								onMouseLeave={(e) => {
+									e.currentTarget.style.boxShadow =
+										"0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)"
+									e.currentTarget.style.transform = "translateY(0)"
+								}}>
+								{t("prompts:systemPrompt.preview")}
+							</button>
+							<StandardTooltip content={t("prompts:systemPrompt.copy")}>
+								<Button
+									variant="ghost"
+									size="icon"
+									onClick={() => {
+										const currentMode = getCurrentMode()
+										if (currentMode) {
+											vscode.postMessage({
+												type: "copySystemPrompt",
+												mode: currentMode.slug,
 											})
-											.join(", ")
-									})()}
+										}
+									}}
+									data-testid="copy-prompt-button">
+									<span className="codicon codicon-copy"></span>
+								</Button>
+							</StandardTooltip>
+						</div>
+
+						{/* Export/Import Mode Buttons */}
+						<div className="flex items-center gap-2">
+							{/* Export button - visible when any mode is selected */}
+							{getCurrentMode() && (
+								<button
+									onClick={() => {
+										const currentMode = getCurrentMode()
+										if (currentMode?.slug && !isExporting) {
+											setIsExporting(true)
+											vscode.postMessage({
+												type: "exportMode",
+												slug: currentMode.slug,
+											})
+										}
+									}}
+									disabled={isExporting}
+									title={t("prompts:exportMode.title")}
+									data-testid="export-mode-button"
+									style={{
+										padding: "8px 16px",
+										borderRadius: "8px",
+										background:
+											"linear-gradient(135deg, rgb(0, 102, 170) 0%, rgb(0, 82, 140) 100%)",
+										border: "1px solid rgba(0, 122, 204, 0.4)",
+										boxShadow:
+											"0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)",
+										transition: "all 0.2s ease",
+										cursor: "pointer",
+										color: "#f3f4f6",
+										fontSize: "13px",
+										fontWeight: "500",
+										display: "flex",
+										alignItems: "center",
+										gap: "6px",
+										opacity: isExporting ? 0.5 : 1,
+									}}
+									onMouseEnter={(e) => {
+										if (!isExporting) {
+											e.currentTarget.style.boxShadow =
+												"0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15)"
+											e.currentTarget.style.transform = "translateY(-1px)"
+										}
+									}}
+									onMouseLeave={(e) => {
+										e.currentTarget.style.boxShadow =
+											"0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)"
+										e.currentTarget.style.transform = "translateY(0)"
+									}}>
+									<Upload className="h-4 w-4" />
+									{isExporting ? t("prompts:exportMode.exporting") : t("prompts:exportMode.title")}
+								</button>
+							)}
+							{/* Import button - always visible */}
+							<button
+								onClick={() => setShowImportDialog(true)}
+								disabled={isImporting}
+								title={t("prompts:modes.importMode")}
+								data-testid="import-mode-button"
+								style={{
+									padding: "8px 16px",
+									borderRadius: "8px",
+									background: "linear-gradient(135deg, rgb(0, 102, 170) 0%, rgb(0, 82, 140) 100%)",
+									border: "1px solid rgba(0, 122, 204, 0.4)",
+									boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)",
+									transition: "all 0.2s ease",
+									cursor: "pointer",
+									color: "#f3f4f6",
+									fontSize: "13px",
+									fontWeight: "500",
+									display: "flex",
+									alignItems: "center",
+									gap: "6px",
+									opacity: isImporting ? 0.5 : 1,
+								}}
+								onMouseEnter={(e) => {
+									if (!isImporting) {
+										e.currentTarget.style.boxShadow =
+											"0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15)"
+										e.currentTarget.style.transform = "translateY(-1px)"
+									}
+								}}
+								onMouseLeave={(e) => {
+									e.currentTarget.style.boxShadow =
+										"0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)"
+									e.currentTarget.style.transform = "translateY(0)"
+								}}>
+								<Download className="h-4 w-4" />
+								{isImporting ? t("prompts:importMode.importing") : t("prompts:modes.importMode")}
+							</button>
+						</div>
+
+						{/* Advanced Features Disclosure */}
+						<div className="mt-4">
+							<button
+								onClick={() => setIsSystemPromptDisclosureOpen(!isSystemPromptDisclosureOpen)}
+								className="flex items-center text-xs text-vscode-foreground hover:text-vscode-textLink-foreground focus:outline-none"
+								aria-expanded={isSystemPromptDisclosureOpen}>
+								<span
+									className={`codicon codicon-${isSystemPromptDisclosureOpen ? "chevron-down" : "chevron-right"} mr-1`}></span>
+								<span>{t("prompts:advanced.title")}</span>
+							</button>
+
+							{isSystemPromptDisclosureOpen && (
+								<div className="mt-2 ml-5 space-y-4">
+									{/* Override System Prompt Section */}
+									<div>
+										<h4 className="text-xs font-semibold text-vscode-foreground mb-2">
+											Override System Prompt
+										</h4>
+										<div className="text-xs text-vscode-descriptionForeground">
+											<Trans
+												i18nKey="prompts:advancedSystemPrompt.description"
+												values={{
+													slug: getCurrentMode()?.slug || "code",
+												}}
+												components={{
+													span: (
+														<span
+															className="text-vscode-textLink-foreground cursor-pointer underline"
+															onClick={() => {
+																const currentMode = getCurrentMode()
+																if (!currentMode) return
+
+																vscode.postMessage({
+																	type: "openFile",
+																	text: `./.roo/system-prompt-${currentMode.slug}`,
+																	values: {
+																		create: true,
+																		content: "",
+																	},
+																})
+															}}
+														/>
+													),
+													"1": (
+														<VSCodeLink
+															href={buildDocLink(
+																"features/footgun-prompting",
+																"prompts_advanced_system_prompt",
+															)}
+															style={{ display: "inline" }}
+															aria-label="Read important information about overriding system prompts"></VSCodeLink>
+													),
+													"2": <strong />,
+												}}
+											/>
+										</div>
+									</div>
 								</div>
 							)}
 						</div>
-					</>
+					</div>
 
-					{/* Role definition for both built-in and custom modes */}
-					<div className="mb-2">
-						<div className="flex justify-between items-center mb-1">
-							<div className="font-bold">{t("prompts:customInstructions.title")}</div>
-							{!findModeBySlug(visualMode, customModes) && (
-								<StandardTooltip content={t("prompts:customInstructions.resetToDefault")}>
-									<Button
-										variant="ghost"
-										size="icon"
-										onClick={() => {
-											const currentMode = getCurrentMode()
-											if (currentMode?.slug) {
-												handleAgentReset(currentMode.slug, "customInstructions")
-											}
-										}}
-										data-testid="custom-instructions-reset">
-										<span className="codicon codicon-discard"></span>
-									</Button>
-								</StandardTooltip>
-							)}
-						</div>
-						<div className="text-[13px] text-vscode-descriptionForeground mb-2">
-							{t("prompts:customInstructions.description", {
-								modeName: getCurrentMode()?.name || "Code",
-							})}
+					<div
+						className="pb-5"
+						style={{
+							padding: "12px",
+							borderRadius: "16px",
+							background:
+								"linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+							border: "1px solid rgba(255, 255, 255, 0.1)",
+							boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+						}}>
+						<h3 className="text-vscode-foreground mb-3">{t("prompts:globalCustomInstructions.title")}</h3>
+
+						<div className="text-sm text-vscode-descriptionForeground mb-2">
+							<Trans i18nKey="prompts:globalCustomInstructions.description">
+								<VSCodeLink
+									href={buildDocLink(
+										"features/custom-instructions#setting-up-global-rules",
+										"prompts_global_custom_instructions",
+									)}
+									style={{ display: "inline" }}
+									aria-label="Learn more about global custom instructions"></VSCodeLink>
+							</Trans>
 						</div>
 						<VSCodeTextArea
 							resize="vertical"
-							value={(() => {
-								const customMode = findModeBySlug(visualMode, customModes)
-								const prompt = customModePrompts?.[visualMode] as PromptComponent
-								return (
-									customMode?.customInstructions ??
-									prompt?.customInstructions ??
-									getCustomInstructions(mode, customModes)
-								)
-							})()}
+							value={customInstructions || ""}
 							onChange={(e) => {
 								const value =
 									(e as unknown as CustomEvent)?.detail?.target?.value ??
 									((e as any).target as HTMLTextAreaElement).value
-								const customMode = findModeBySlug(visualMode, customModes)
-								if (customMode) {
-									// For custom modes, update the JSON file
-									updateCustomMode(visualMode, {
-										...customMode,
-										// Preserve empty string; only treat null/undefined as unset
-										customInstructions: value ?? undefined,
-										source: customMode.source || "global",
-									})
-								} else {
-									// For built-in modes, update the prompts
-									const existingPrompt = customModePrompts?.[visualMode] as PromptComponent
-									updateAgentPrompt(visualMode, {
-										...existingPrompt,
-										customInstructions: value.trim(),
-									})
-								}
+								setCustomInstructions(value ?? undefined)
+								vscode.postMessage({
+									type: "customInstructions",
+									text: value ?? undefined,
+								})
 							}}
-							rows={10}
+							rows={4}
 							className="w-full"
-							data-testid={`${getCurrentMode()?.slug || "code"}-custom-instructions-textarea`}
+							data-testid="global-custom-instructions-textarea"
 						/>
 						<div className="text-xs text-vscode-descriptionForeground mt-1.5">
 							<Trans
-								i18nKey="prompts:customInstructions.loadFromFile"
-								values={{
-									mode: getCurrentMode()?.name || "Code",
-									slug: getCurrentMode()?.slug || "code",
-								}}
+								i18nKey="prompts:globalCustomInstructions.loadFromFile"
 								components={{
 									span: (
 										<span
 											className="text-vscode-textLink-foreground cursor-pointer underline"
-											onClick={() => {
-												const currentMode = getCurrentMode()
-												if (!currentMode) return
-
-												// Open or create an empty file
+											onClick={() =>
 												vscode.postMessage({
 													type: "openFile",
-													text: `./.roo/rules-${currentMode.slug}/rules.md`,
+													text: "./.roo/rules/rules.md",
 													values: {
 														create: true,
 														content: "",
 													},
 												})
-											}}
+											}
 										/>
 									),
 									"0": (
 										<VSCodeLink
 											href={buildDocLink(
-												"features/custom-instructions#global-rules-directory",
-												"prompts_mode_specific_global_rules",
+												"features/custom-instructions#setting-up-global-rules",
+												"prompts_global_rules",
 											)}
 											style={{ display: "inline" }}
-											aria-label="Learn about global custom instructions for modes"
+											aria-label="Learn about setting up global custom instructions"
 										/>
 									),
 								}}
@@ -1184,204 +1635,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 						</div>
 					</div>
 				</div>
-
-				<div className="pb-4 border-b border-vscode-input-border">
-					<div className="flex gap-2 mb-4">
-						<Button
-							variant="default"
-							onClick={() => {
-								const currentMode = getCurrentMode()
-								if (currentMode) {
-									vscode.postMessage({
-										type: "getSystemPrompt",
-										mode: currentMode.slug,
-									})
-								}
-							}}
-							data-testid="preview-prompt-button">
-							{t("prompts:systemPrompt.preview")}
-						</Button>
-						<StandardTooltip content={t("prompts:systemPrompt.copy")}>
-							<Button
-								variant="ghost"
-								size="icon"
-								onClick={() => {
-									const currentMode = getCurrentMode()
-									if (currentMode) {
-										vscode.postMessage({
-											type: "copySystemPrompt",
-											mode: currentMode.slug,
-										})
-									}
-								}}
-								data-testid="copy-prompt-button">
-								<span className="codicon codicon-copy"></span>
-							</Button>
-						</StandardTooltip>
-					</div>
-
-					{/* Export/Import Mode Buttons */}
-					<div className="flex items-center gap-2">
-						{/* Export button - visible when any mode is selected */}
-						{getCurrentMode() && (
-							<Button
-								variant="default"
-								onClick={() => {
-									const currentMode = getCurrentMode()
-									if (currentMode?.slug && !isExporting) {
-										setIsExporting(true)
-										vscode.postMessage({
-											type: "exportMode",
-											slug: currentMode.slug,
-										})
-									}
-								}}
-								disabled={isExporting}
-								title={t("prompts:exportMode.title")}
-								data-testid="export-mode-button">
-								<Upload className="h-4 w-4" />
-								{isExporting ? t("prompts:exportMode.exporting") : t("prompts:exportMode.title")}
-							</Button>
-						)}
-						{/* Import button - always visible */}
-						<Button
-							variant="default"
-							onClick={() => setShowImportDialog(true)}
-							disabled={isImporting}
-							title={t("prompts:modes.importMode")}
-							data-testid="import-mode-button">
-							<Download className="h-4 w-4" />
-							{isImporting ? t("prompts:importMode.importing") : t("prompts:modes.importMode")}
-						</Button>
-					</div>
-
-					{/* Advanced Features Disclosure */}
-					<div className="mt-4">
-						<button
-							onClick={() => setIsSystemPromptDisclosureOpen(!isSystemPromptDisclosureOpen)}
-							className="flex items-center text-xs text-vscode-foreground hover:text-vscode-textLink-foreground focus:outline-none"
-							aria-expanded={isSystemPromptDisclosureOpen}>
-							<span
-								className={`codicon codicon-${isSystemPromptDisclosureOpen ? "chevron-down" : "chevron-right"} mr-1`}></span>
-							<span>{t("prompts:advanced.title")}</span>
-						</button>
-
-						{isSystemPromptDisclosureOpen && (
-							<div className="mt-2 ml-5 space-y-4">
-								{/* Override System Prompt Section */}
-								<div>
-									<h4 className="text-xs font-semibold text-vscode-foreground mb-2">
-										Override System Prompt
-									</h4>
-									<div className="text-xs text-vscode-descriptionForeground">
-										<Trans
-											i18nKey="prompts:advancedSystemPrompt.description"
-											values={{
-												slug: getCurrentMode()?.slug || "code",
-											}}
-											components={{
-												span: (
-													<span
-														className="text-vscode-textLink-foreground cursor-pointer underline"
-														onClick={() => {
-															const currentMode = getCurrentMode()
-															if (!currentMode) return
-
-															vscode.postMessage({
-																type: "openFile",
-																text: `./.roo/system-prompt-${currentMode.slug}`,
-																values: {
-																	create: true,
-																	content: "",
-																},
-															})
-														}}
-													/>
-												),
-												"1": (
-													<VSCodeLink
-														href={buildDocLink(
-															"features/footgun-prompting",
-															"prompts_advanced_system_prompt",
-														)}
-														style={{ display: "inline" }}
-														aria-label="Read important information about overriding system prompts"></VSCodeLink>
-												),
-												"2": <strong />,
-											}}
-										/>
-									</div>
-								</div>
-							</div>
-						)}
-					</div>
-				</div>
-
-				<div className="pb-5">
-					<h3 className="text-vscode-foreground mb-3">{t("prompts:globalCustomInstructions.title")}</h3>
-
-					<div className="text-sm text-vscode-descriptionForeground mb-2">
-						<Trans i18nKey="prompts:globalCustomInstructions.description">
-							<VSCodeLink
-								href={buildDocLink(
-									"features/custom-instructions#setting-up-global-rules",
-									"prompts_global_custom_instructions",
-								)}
-								style={{ display: "inline" }}
-								aria-label="Learn more about global custom instructions"></VSCodeLink>
-						</Trans>
-					</div>
-					<VSCodeTextArea
-						resize="vertical"
-						value={customInstructions || ""}
-						onChange={(e) => {
-							const value =
-								(e as unknown as CustomEvent)?.detail?.target?.value ??
-								((e as any).target as HTMLTextAreaElement).value
-							setCustomInstructions(value ?? undefined)
-							vscode.postMessage({
-								type: "customInstructions",
-								text: value ?? undefined,
-							})
-						}}
-						rows={4}
-						className="w-full"
-						data-testid="global-custom-instructions-textarea"
-					/>
-					<div className="text-xs text-vscode-descriptionForeground mt-1.5">
-						<Trans
-							i18nKey="prompts:globalCustomInstructions.loadFromFile"
-							components={{
-								span: (
-									<span
-										className="text-vscode-textLink-foreground cursor-pointer underline"
-										onClick={() =>
-											vscode.postMessage({
-												type: "openFile",
-												text: "./.roo/rules/rules.md",
-												values: {
-													create: true,
-													content: "",
-												},
-											})
-										}
-									/>
-								),
-								"0": (
-									<VSCodeLink
-										href={buildDocLink(
-											"features/custom-instructions#setting-up-global-rules",
-											"prompts_global_rules",
-										)}
-										style={{ display: "inline" }}
-										aria-label="Learn about setting up global custom instructions"
-									/>
-								),
-							}}
-						/>
-					</div>
-				</div>
-			</TabContent>
+			</div>
 
 			{isCreateModeDialogOpen && (
 				<div className="fixed inset-0 flex justify-end bg-black/50 z-[1000]">
@@ -1681,7 +1935,7 @@ const ModesView = ({ onDone }: ModesViewProps) => {
 					}
 				}}
 			/>
-		</Tab>
+		</div>
 	)
 }
 

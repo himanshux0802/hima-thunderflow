@@ -54,8 +54,8 @@ Mencione la alineación con estas áreas en sus solicitudes de extracción.
 
 ### 3. Únase a la comunidad de Roo Code
 
-- **Principal:** Únase a nuestro [Discord](https://discord.gg/roocode) y envíe un mensaje directo a **Hannes Rudolph (`hrudolph`)**.
-- **Alternativa:** Los colaboradores experimentados pueden participar directamente a través de [Proyectos de GitHub](https://github.com/orgs/RooCodeInc/projects/1).
+- **Principal:** Únase a nuestro [Discord](https://discord.gg/ThunderflowAI) y envíe un mensaje directo a **Hannes Rudolph (`hrudolph`)**.
+- **Alternativa:** Los colaboradores experimentados pueden participar directamente a través de [Proyectos de GitHub](https://github.com/orgs/ThunderflowAI Inc/projects/1).
 
 ## Encontrar y planificar su contribución
 
@@ -69,26 +69,26 @@ Mencione la alineación con estas áreas en sus solicitudes de extracción.
 
 Todas las contribuciones comienzan con una incidencia de GitHub utilizando nuestras plantillas simplificadas.
 
-- **Compruebe las incidencias existentes**: busque en [Incidencias de GitHub](https://github.com/RooCodeInc/Roo-Code/issues).
+- **Compruebe las incidencias existentes**: busque en [Incidencias de GitHub](https://github.com/ThunderflowAI Inc/Roo-Code/issues).
 - **Cree una incidencia** utilizando:
     - **Mejoras:** plantilla "Solicitud de mejora" (lenguaje sencillo centrado en el beneficio del usuario).
     - **Errores:** plantilla "Informe de error" (reproducción mínima + esperado vs. real + versión).
-- **¿Quiere trabajar en ello?** Comente "Reclamando" en la incidencia y envíe un mensaje directo a **Hannes Rudolph (`hrudolph`)** en [Discord](https://discord.gg/roocode) para que se le asigne. La asignación se confirmará en el hilo.
+- **¿Quiere trabajar en ello?** Comente "Reclamando" en la incidencia y envíe un mensaje directo a **Hannes Rudolph (`hrudolph`)** en [Discord](https://discord.gg/ThunderflowAI) para que se le asigne. La asignación se confirmará en el hilo.
 - **Las solicitudes de extracción deben enlazar a la incidencia.** Las solicitudes de extracción no enlazadas pueden cerrarse.
 
 ### Decidir en qué trabajar
 
-- Consulte el [Proyecto de GitHub](https://github.com/orgs/RooCodeInc/projects/1) para ver las incidencias "Incidencia [Sin asignar]".
-- Para la documentación, visite [Documentos de Roo Code](https://github.com/RooCodeInc/Roo-Code-Docs).
+- Consulte el [Proyecto de GitHub](https://github.com/orgs/ThunderflowAI Inc/projects/1) para ver las incidencias "Incidencia [Sin asignar]".
+- Para la documentación, visite [Documentos de Roo Code](https://github.com/ThunderflowAI Inc/Roo-Code-Docs).
 
 ### Informar de errores
 
 - Compruebe primero si existen informes.
-- Cree un nuevo error utilizando la [plantilla "Informe de error"](https://github.com/RooCodeInc/Roo-Code/issues/new/choose) con:
+- Cree un nuevo error utilizando la [plantilla "Informe de error"](https://github.com/ThunderflowAI Inc/Roo-Code/issues/new/choose) con:
     - Pasos de reproducción claros y numerados
     - Resultado esperado vs. real
     - Versión de Roo Code (obligatorio); proveedor/modelo de API si es relevante
-- **Problemas de seguridad**: informe de forma privada a través de [avisos de seguridad](https://github.com/RooCodeInc/Roo-Code/security/advisories/new).
+- **Problemas de seguridad**: informe de forma privada a través de [avisos de seguridad](https://github.com/ThunderflowAI Inc/Roo-Code/security/advisories/new).
 
 ## Proceso de desarrollo y envío
 
@@ -126,7 +126,7 @@ pnpm install
 
 ### Política de solicitud de extracción
 
-- Debe hacer referencia a una incidencia de GitHub asignada. Para que se le asigne: comente "Reclamando" en la incidencia y envíe un mensaje directo a **Hannes Rudolph (`hrudolph`)** en [Discord](https://discord.gg/roocode). La asignación se confirmará en el hilo.
+- Debe hacer referencia a una incidencia de GitHub asignada. Para que se le asigne: comente "Reclamando" en la incidencia y envíe un mensaje directo a **Hannes Rudolph (`hrudolph`)** en [Discord](https://discord.gg/ThunderflowAI). La asignación se confirmará en el hilo.
 - Las solicitudes de extracción no enlazadas pueden cerrarse.
 - Las solicitudes de extracción deben pasar las pruebas de CI, estar alineadas con la hoja de ruta y tener una documentación clara.
 

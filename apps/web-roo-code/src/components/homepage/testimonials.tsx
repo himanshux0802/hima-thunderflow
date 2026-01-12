@@ -54,7 +54,7 @@ export const testimonials: Testimonial[] = [
 		name: "Wiliam Azzam",
 		role: "Reviewer",
 		origin: "VS Code Marketplace",
-		quote: "I've tried Cursor, Windsurf, Cline, Trae and others, and although using RooCode with OpenRouter is more expensive, it is also far more effective. Its agents and initial setup, and learning how to use Code/Architect/Orchestrator, help a great deal in developing quality projects.",
+		quote: "I've tried Cursor, Windsurf, Cline, Trae and others, and although using ThunderflowAI  with OpenRouter is more expensive, it is also far more effective. Its agents and initial setup, and learning how to use Code/Architect/Orchestrator, help a great deal in developing quality projects.",
 		stars: 5,
 	},
 	{
@@ -82,7 +82,7 @@ export const testimonials: Testimonial[] = [
 		name: "Matthew Martin",
 		role: "Reviewer",
 		origin: "VS Code Marketplace",
-		quote: "i spent a fortune trying to dial in various tools to get them to work the way i want, and then i found roocode.  customizable for your flavors on your terms.  this is what i always wanted.",
+		quote: "i spent a fortune trying to dial in various tools to get them to work the way i want, and then i found ThunderflowAI .  customizable for your flavors on your terms.  this is what i always wanted.",
 		stars: 5,
 	},
 	{

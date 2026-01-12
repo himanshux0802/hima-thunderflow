@@ -133,12 +133,12 @@ const DiscordLink = () => (
 
 const RedditLink = () => (
 	<VSCodeLink
-		href="https://www.reddit.com/r/RooCode/"
+		href="https://www.reddit.com/r/ThunderflowAI /"
 		onClick={(e) => {
 			e.preventDefault()
-			vscode.postMessage({ type: "openExternal", url: "https://www.reddit.com/r/RooCode/" })
+			vscode.postMessage({ type: "openExternal", url: "https://www.reddit.com/r/ThunderflowAI /" })
 		}}>
-		r/RooCode
+		r/ThunderflowAI
 	</VSCodeLink>
 )
 

@@ -1,0 +1,2 @@
+To create the exention : 
+pnpm vsix

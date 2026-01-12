@@ -11,12 +11,12 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/RooCodeInc/Roo-Code.git"
+		"url": "git+https://github.com/ThunderflowAI Inc/Roo-Code.git"
 	},
 	"bugs": {
-		"url": "https://github.com/RooCodeInc/Roo-Code/issues"
+		"url": "https://github.com/ThunderflowAI Inc/Roo-Code/issues"
 	},
-	"homepage": "https://roocode.com",
+	"homepage": "https://ThunderflowAI .com",
 	"keywords": ["roo", "roo-code", "ai"],
 	"files": ["dist"]
 }

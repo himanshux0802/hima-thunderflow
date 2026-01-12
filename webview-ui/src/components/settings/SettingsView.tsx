@@ -578,12 +578,37 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 								ref={(element) => (tabRefs.current[id] = element)}
 								value={id}
 								isSelected={isSelected} // Pass manually for styling state
+								style={{
+									padding: "12px",
+									margin: "4px 8px",
+									borderRadius: "16px",
+									background: isSelected
+										? "linear-gradient(135deg, rgb(0, 102, 170) 0%, rgb(0, 82, 140) 100%)"
+										: "linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+									border: isSelected
+										? "1px solid rgba(0, 122, 204, 0.4)"
+										: "1px solid rgba(255, 255, 255, 0.1)",
+									boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+									transition: "all 0.2s ease",
+									cursor: "pointer",
+								}}
 								className={cn(
-									isSelected // Use manual isSelected for styling
-										? `${settingsTabTrigger} ${settingsTabTriggerActive}`
-										: settingsTabTrigger,
 									"focus:ring-0", // Remove the focus ring styling
 								)}
+								onMouseEnter={(e) => {
+									e.currentTarget.style.borderColor = "rgba(0, 122, 204, 0.4)"
+									e.currentTarget.style.boxShadow =
+										"0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15)"
+								}}
+								onMouseLeave={(e) => {
+									if (isSelected) {
+										e.currentTarget.style.borderColor = "rgba(0, 122, 204, 0.4)"
+									} else {
+										e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.1)"
+									}
+									e.currentTarget.style.boxShadow =
+										"0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)"
+								}}
 								data-testid={`tab-${id}`}
 								data-compact={isCompactMode}>
 								<div className={cn("flex items-center gap-2", isCompactMode && "justify-center")}>

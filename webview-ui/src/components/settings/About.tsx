@@ -38,52 +38,61 @@ export const About = ({ telemetrySetting, setTelemetrySetting, className, ...pro
 			</SectionHeader>
 
 			<Section>
-				<div>
-					<VSCodeCheckbox
-						checked={telemetrySetting !== "disabled"}
-						onChange={(e: any) => {
-							const checked = e.target.checked === true
-							setTelemetrySetting(checked ? "enabled" : "disabled")
-						}}>
-						{t("settings:footer.telemetry.label")}
-					</VSCodeCheckbox>
-					<p className="text-vscode-descriptionForeground text-sm mt-0">
+				<div
+					style={{
+						padding: "12px",
+						borderRadius: "16px",
+						background: "linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+						border: "1px solid rgba(255, 255, 255, 0.1)",
+						boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+					}}>
+					<div>
+						<VSCodeCheckbox
+							checked={telemetrySetting !== "disabled"}
+							onChange={(e: any) => {
+								const checked = e.target.checked === true
+								setTelemetrySetting(checked ? "enabled" : "disabled")
+							}}>
+							{t("settings:footer.telemetry.label")}
+						</VSCodeCheckbox>
+						<p className="text-vscode-descriptionForeground text-sm mt-0">
+							<Trans
+								i18nKey="settings:footer.telemetry.description"
+								components={{
+									privacyLink: <VSCodeLink href="https://thunderflowai.com/privacy" />,
+								}}
+							/>
+						</p>
+					</div>
+
+					<div>
 						<Trans
-							i18nKey="settings:footer.telemetry.description"
+							i18nKey="settings:footer.feedback"
 							components={{
-								privacyLink: <VSCodeLink href="https://roocode.com/privacy" />,
+								githubLink: <VSCodeLink href="https://github.com/thunderflowai/thunderflowai" />,
+								redditLink: <VSCodeLink href="https://reddit.com/r/thunderflowai" />,
+								discordLink: <VSCodeLink href="https://discord.gg/thunderflowai" />,
 							}}
 						/>
-					</p>
-				</div>
+					</div>
 
-				<div>
-					<Trans
-						i18nKey="settings:footer.feedback"
-						components={{
-							githubLink: <VSCodeLink href="https://github.com/RooCodeInc/Roo-Code" />,
-							redditLink: <VSCodeLink href="https://reddit.com/r/RooCode" />,
-							discordLink: <VSCodeLink href="https://discord.gg/roocode" />,
-						}}
-					/>
-				</div>
-
-				<div className="flex flex-wrap items-center gap-2 mt-2">
-					<Button onClick={() => vscode.postMessage({ type: "exportSettings" })} className="w-28">
-						<Upload className="p-0.5" />
-						{t("settings:footer.settings.export")}
-					</Button>
-					<Button onClick={() => vscode.postMessage({ type: "importSettings" })} className="w-28">
-						<Download className="p-0.5" />
-						{t("settings:footer.settings.import")}
-					</Button>
-					<Button
-						variant="destructive"
-						onClick={() => vscode.postMessage({ type: "resetState" })}
-						className="w-28">
-						<TriangleAlert className="p-0.5" />
-						{t("settings:footer.settings.reset")}
-					</Button>
+					<div className="flex flex-wrap items-center gap-2 mt-2">
+						<Button onClick={() => vscode.postMessage({ type: "exportSettings" })} className="w-28">
+							<Upload className="p-0.5" />
+							{t("settings:footer.settings.export")}
+						</Button>
+						<Button onClick={() => vscode.postMessage({ type: "importSettings" })} className="w-28">
+							<Download className="p-0.5" />
+							{t("settings:footer.settings.import")}
+						</Button>
+						<Button
+							variant="destructive"
+							onClick={() => vscode.postMessage({ type: "resetState" })}
+							className="w-28">
+							<TriangleAlert className="p-0.5" />
+							{t("settings:footer.settings.reset")}
+						</Button>
+					</div>
 				</div>
 			</Section>
 		</div>

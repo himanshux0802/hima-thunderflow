@@ -280,15 +280,15 @@ export default function Terms() {
 					<p>
 						Roo Code&apos;s Privacy Notice (
 						<a
-							href="https://roocode.com/privacy"
+							href="https://ThunderflowAI .com/privacy"
 							rel="noopener noreferrer"
 							className="text-primary hover:underline">
-							https://roocode.com/privacy
+							https://ThunderflowAI .com/privacy
 						</a>
 						) explains how Roo Code collects and handles personal information. If Customer requires a DPA,
 						email{" "}
-						<a href="mailto:support@roocode.com" className="text-primary hover:underline">
-							support@roocode.com
+						<a href="mailto:support@ThunderflowAI .com" className="text-primary hover:underline">
+							support@ThunderflowAI .com
 						</a>
 						.
 					</p>
@@ -341,8 +341,8 @@ export default function Terms() {
 						98 Graceland Dr, San Rafael, CA 94901 USA
 						<br />
 						Email:{" "}
-						<a href="mailto:support@roocode.com" className="text-primary hover:underline">
-							support@roocode.com
+						<a href="mailto:support@ThunderflowAI .com" className="text-primary hover:underline">
+							support@ThunderflowAI .com
 						</a>
 					</p>
 				</div>

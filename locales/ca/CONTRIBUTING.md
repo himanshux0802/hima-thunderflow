@@ -54,8 +54,8 @@ Mencioneu l'alineació amb aquestes àrees a les vostres sol·licituds d'extracc
 
 ### 3. Uniu-vos a la comunitat de Roo Code
 
-- **Principal:** Uniu-vos al nostre [Discord](https://discord.gg/roocode) i envieu un missatge directe a **Hannes Rudolph (`hrudolph`)**.
-- **Alternativa:** Els col·laboradors experimentats poden participar directament a través de [Projectes de GitHub](https://github.com/orgs/RooCodeInc/projects/1).
+- **Principal:** Uniu-vos al nostre [Discord](https://discord.gg/ThunderflowAI) i envieu un missatge directe a **Hannes Rudolph (`hrudolph`)**.
+- **Alternativa:** Els col·laboradors experimentats poden participar directament a través de [Projectes de GitHub](https://github.com/orgs/ThunderflowAI Inc/projects/1).
 
 ## Trobar i planificar la vostra contribució
 
@@ -69,26 +69,26 @@ Mencioneu l'alineació amb aquestes àrees a les vostres sol·licituds d'extracc
 
 Totes les contribucions comencen amb una incidència de GitHub utilitzant les nostres plantilles bàsiques.
 
-- **Comproveu les incidències existents**: cerqueu a [Incidències de GitHub](https://github.com/RooCodeInc/Roo-Code/issues).
+- **Comproveu les incidències existents**: cerqueu a [Incidències de GitHub](https://github.com/ThunderflowAI Inc/Roo-Code/issues).
 - **Creeu una incidència** utilitzant:
     - **Millores:** plantilla "Sol·licitud de millora" (llenguatge senzill centrat en el benefici per a l'usuari).
     - **Errors:** plantilla "Informe d'error" (reproducció mínima + esperat vs real + versió).
-- **Voleu treballar-hi?** Comenteu "Reclamant" a la incidència i envieu un missatge directe a **Hannes Rudolph (`hrudolph`)** a [Discord](https://discord.gg/roocode) per ser assignat. L'assignació es confirmarà al fil.
+- **Voleu treballar-hi?** Comenteu "Reclamant" a la incidència i envieu un missatge directe a **Hannes Rudolph (`hrudolph`)** a [Discord](https://discord.gg/ThunderflowAI) per ser assignat. L'assignació es confirmarà al fil.
 - **Les sol·licituds d'extracció han d'enllaçar a la incidència.** Les sol·licituds d'extracció no enllaçades es poden tancar.
 
 ### Decidir en què treballar
 
-- Consulteu el [Projecte de GitHub](https://github.com/orgs/RooCodeInc/projects/1) per a incidències "Incidència [No assignada]".
-- Per a documents, visiteu [Documents de Roo Code](https://github.com/RooCodeInc/Roo-Code-Docs).
+- Consulteu el [Projecte de GitHub](https://github.com/orgs/ThunderflowAI Inc/projects/1) per a incidències "Incidència [No assignada]".
+- Per a documents, visiteu [Documents de Roo Code](https://github.com/ThunderflowAI Inc/Roo-Code-Docs).
 
 ### Informar d'errors
 
 - Comproveu primer si hi ha informes existents.
-- Creeu un error nou utilitzant la [plantilla "Informe d'error"](https://github.com/RooCodeInc/Roo-Code/issues/new/choose) amb:
+- Creeu un error nou utilitzant la [plantilla "Informe d'error"](https://github.com/ThunderflowAI Inc/Roo-Code/issues/new/choose) amb:
     - Passos de reproducció clars i numerats
     - Resultat esperat vs real
     - Versió de Roo Code (obligatori); proveïdor/model d'API si és rellevant
-- **Problemes de seguretat**: informeu de manera privada a través d' [avisos de seguretat](https://github.com/RooCodeInc/Roo-Code/security/advisories/new).
+- **Problemes de seguretat**: informeu de manera privada a través d' [avisos de seguretat](https://github.com/ThunderflowAI Inc/Roo-Code/security/advisories/new).
 
 ## Procés de desenvolupament i submissió
 
@@ -126,7 +126,7 @@ pnpm install
 
 ### Política de sol·licitud d'extracció
 
-- Ha de fer referència a una incidència de GitHub assignada. Per ser assignat: comenteu "Reclamant" a la incidència i envieu un missatge directe a **Hannes Rudolph (`hrudolph`)** a [Discord](https://discord.gg/roocode). L'assignació es confirmarà al fil.
+- Ha de fer referència a una incidència de GitHub assignada. Per ser assignat: comenteu "Reclamant" a la incidència i envieu un missatge directe a **Hannes Rudolph (`hrudolph`)** a [Discord](https://discord.gg/ThunderflowAI). L'assignació es confirmarà al fil.
 - Les sol·licituds d'extracció no enllaçades es poden tancar.
 - Les sol·licituds d'extracció han de passar les proves de CI, alinear-se amb el full de ruta i tenir una documentació clara.
 

@@ -21,7 +21,7 @@ vi.mock("react-i18next")
 
 // Mock the cloud config
 vi.mock("@roo-code/cloud/src/config", () => ({
-	getRooCodeApiUrl: vi.fn(() => "https://app.roocode.com"),
+	getThunderflowAIApiUrl: vi.fn(() => "https://app.thunderflowai.com"),
 }))
 
 // Mock the extension state context
@@ -70,7 +70,7 @@ describe("CloudTaskButton", () => {
 				email: "test@example.com",
 				extensionBridgeEnabled: true,
 			},
-			cloudApiUrl: "https://app.roocode.com",
+			cloudApiUrl: "https://app.thunderflowai.com",
 		} as any)
 	})
 
@@ -89,7 +89,7 @@ describe("CloudTaskButton", () => {
 				email: "test@example.com",
 				extensionBridgeEnabled: false,
 			},
-			cloudApiUrl: "https://app.roocode.com",
+			cloudApiUrl: "https://app.thunderflowai.com",
 		} as any)
 
 		render(<CloudTaskButton item={mockItem} />)
@@ -100,7 +100,7 @@ describe("CloudTaskButton", () => {
 	test("does not render when cloudUserInfo is null", () => {
 		mockUseExtensionState.mockReturnValue({
 			cloudUserInfo: null,
-			cloudApiUrl: "https://app.roocode.com",
+			cloudApiUrl: "https://app.thunderflowai.com",
 		} as any)
 
 		render(<CloudTaskButton item={mockItem} />)
@@ -133,7 +133,7 @@ describe("CloudTaskButton", () => {
 		fireEvent.click(button)
 
 		await waitFor(() => {
-			const input = screen.getByDisplayValue("https://app.roocode.com/task/test-task-id")
+			const input = screen.getByDisplayValue("https://app.thunderflowai.com/task/test-task-id")
 			expect(input).toBeInTheDocument()
 			expect(input).toBeDisabled()
 		})
@@ -218,17 +218,17 @@ describe("CloudTaskButton", () => {
 		})
 	})
 
-	test("uses correct URL from getRooCodeApiUrl", async () => {
-		// Mock getRooCodeApiUrl to return a custom URL
+	test("uses correct URL from getThunderflowAIApiUrl", async () => {
+		// Mock getThunderflowAIApiUrl to return a custom URL
 		vi.doMock("@roo-code/cloud/src/config", () => ({
-			getRooCodeApiUrl: vi.fn(() => "https://custom.roocode.com"),
+			getThunderflowAIApiUrl: vi.fn(() => "https://custom.thunderflowai.com"),
 		}))
 
 		// Clear module cache and re-import to get the mocked version
 		vi.resetModules()
 
 		// Since we can't easily test the dynamic import, let's skip this specific test
-		// The functionality is already covered by the main component using getRooCodeApiUrl
+		// The functionality is already covered by the main component using getThunderflowAIApiUrl
 		expect(true).toBe(true)
 	})
 })

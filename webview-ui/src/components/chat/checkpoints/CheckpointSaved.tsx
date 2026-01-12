@@ -1,19 +1,26 @@
 import { useMemo, useRef, useState, useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { cn } from "@/lib/utils"
+import { StandardTooltip } from "@/components/ui"
 
 import { CheckpointMenu } from "./CheckpointMenu"
 import { checkpointSchema } from "./schema"
-import { GitCommitVertical } from "lucide-react"
 
 type CheckpointSavedProps = {
 	ts: number
 	commitHash: string
 	currentHash?: string
 	checkpoint?: Record<string, unknown>
+	showTopLine?: boolean
+	showBottomLine?: boolean
 }
 
-export const CheckpointSaved = ({ checkpoint, ...props }: CheckpointSavedProps) => {
+export const CheckpointSaved = ({
+	checkpoint,
+	showTopLine = false,
+	showBottomLine = false,
+	...props
+}: CheckpointSavedProps) => {
 	const { t } = useTranslation()
 	const isCurrent = props.currentHash === props.commitHash
 	const [isPopoverOpen, setIsPopoverOpen] = useState(false)
@@ -66,31 +73,49 @@ export const CheckpointSaved = ({ checkpoint, ...props }: CheckpointSavedProps) 
 		return null
 	}
 
-	return (
-		<div className="group flex items-center justify-between gap-2 pt-2 pb-3 ">
-			<div className="flex items-center gap-2 text-blue-400 whitespace-nowrap">
-				<GitCommitVertical className="w-4" />
-				<span className="font-semibold">{t("chat:checkpoint.regular")}</span>
-				{isCurrent && <span className="text-muted">({t("chat:checkpoint.current")})</span>}
-			</div>
-			<span
-				className="block w-full h-[2px] mt-[2px] text-xs"
-				style={{
-					backgroundImage:
-						"linear-gradient(90deg, rgba(0, 188, 255, .65), rgba(0, 188, 255, .65) 80%, rgba(0, 188, 255, 0) 99%)",
-				}}></span>
+	// Get current time for display
+	const currentTime = new Date().toLocaleTimeString("en-US", {
+		hour: "numeric",
+		minute: "2-digit",
+		hour12: true,
+	})
 
-			{/* Keep menu visible while popover is open or briefly after close to prevent jump */}
-			<div
-				data-testid="checkpoint-menu-container"
-				className={cn("h-4 -mt-2", menuVisible ? "block" : "hidden group-hover:block")}>
-				<CheckpointMenu
-					{...props}
-					checkpoint={metadata}
-					open={isPopoverOpen}
-					onOpenChange={handlePopoverOpenChange}
-				/>
+	return (
+		<div className="relative">
+			{/* Connecting line from above */}
+			{showTopLine && <div className="absolute left-1 -top-3 w-px h-8 bg-blue-400" />}
+
+			<div className="group flex items-center justify-between gap-2 py-2">
+				<div className="flex items-center gap-2 text-blue-400 whitespace-nowrap">
+					<div className="w-2 h-2 rounded-full bg-blue-500" />
+					<span className="font-semibold text-sm">Saved changes • {currentTime}</span>
+					{isCurrent && <span className="text-blue-300 text-xs">(Current)</span>}
+				</div>
+				<span
+					className="block w-full h-[2px] mx-2"
+					style={{
+						backgroundImage:
+							"linear-gradient(90deg, rgba(59, 130, 246, .65), rgba(59, 130, 246, .65) 80%, rgba(59, 130, 246, 0) 99%)",
+					}}></span>
+
+				{/* Action buttons */}
+				<div
+					data-testid="checkpoint-menu-container"
+					className={cn(
+						"flex items-center",
+						menuVisible ? "opacity-100" : "opacity-0 group-hover:opacity-100",
+					)}>
+					<CheckpointMenu
+						{...props}
+						checkpoint={metadata}
+						open={isPopoverOpen}
+						onOpenChange={handlePopoverOpenChange}
+					/>
+				</div>
 			</div>
+
+			{/* Connecting line going down */}
+			{showBottomLine && <div className="absolute left-1 -bottom-3 w-px h-8 bg-blue-400" />}
 		</div>
 	)
 }

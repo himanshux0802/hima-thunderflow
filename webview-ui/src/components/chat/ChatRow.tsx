@@ -77,6 +77,8 @@ interface ChatRowProps {
 	onFollowUpUnmount?: () => void
 	isFollowUpAnswered?: boolean
 	editable?: boolean
+	showTopLine?: boolean
+	showBottomLine?: boolean
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
@@ -129,6 +131,8 @@ export const ChatRowContent = ({
 	onBatchFileResponse,
 	isFollowUpAnswered,
 	editable,
+	showTopLine,
+	showBottomLine,
 }: ChatRowContentProps) => {
 	const { t } = useTranslation()
 
@@ -1232,7 +1236,7 @@ export const ChatRowContent = ({
 								{icon}
 								{title}
 							</div>
-							<div className="border-l border-green-600/30 ml-2 pl-4 pb-1">
+							<div className="bg-green-500/10 border border-green-500/20 rounded-md ml-2 p-3">
 								<Markdown markdown={message.text} />
 							</div>
 						</>
@@ -1246,6 +1250,8 @@ export const ChatRowContent = ({
 							commitHash={message.text!}
 							currentHash={currentCheckpoint}
 							checkpoint={message.checkpoint}
+							showTopLine={showTopLine}
+							showBottomLine={showBottomLine}
 						/>
 					)
 				case "condense_context":

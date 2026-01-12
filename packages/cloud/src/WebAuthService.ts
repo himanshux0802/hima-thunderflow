@@ -265,7 +265,7 @@ export class WebAuthService extends EventEmitter<AuthServiceEvents> implements A
 			const state = crypto.randomBytes(16).toString("hex")
 			await this.context.globalState.update(AUTH_STATE_KEY, state)
 			const packageJSON = this.context.extension?.packageJSON
-			const publisher = packageJSON?.publisher ?? "RooVeterinaryInc"
+			const publisher = packageJSON?.publisher ?? "ThunderflowAI"
 			const name = packageJSON?.name ?? "roo-cline"
 			const params = new URLSearchParams({
 				state,

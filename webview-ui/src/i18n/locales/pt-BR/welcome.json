@@ -1,6 +1,6 @@
 {
-	"greeting": "Bem-vindo ao Roo Code!",
-	"introduction": "Com uma variedade de Modos integrados e extensíveis, o Roo Code permite que você planeje, arquitete, codifique, depure e aumente sua produtividade como nunca antes.",
+	"greeting": "Bem-vindo ao ThunderflowAI!",
+	"introduction": "Com uma variedade de Modos integrados e extensíveis, o ThunderflowAI permite que você planeje, arquitete, codifique, depure e aumente sua produtividade como nunca antes.",
 	"notice": "Para começar, esta extensão precisa de um provedor de API.",
 	"start": "Vamos lá!",
 	"routers": {
@@ -13,15 +13,15 @@
 		},
 		"roo": {
 			"description": "Os melhores modelos gratuitos para começar",
-			"incentive": "Experimente o Roo gratuitamente"
+			"incentive": "Experimente o ThunderflowAI gratuitamente"
 		}
 	},
-	"chooseProvider": "Para fazer sua mágica, o Roo precisa de uma chave API.",
+	"chooseProvider": "Para fazer sua mágica, o ThunderflowAI precisa de uma chave API.",
 	"startRouter": "Recomendamos usar um roteador LLM:",
 	"startCustom": "Ou você pode trazer sua própria chave API:",
 	"telemetry": {
-		"helpImprove": "Ajude a melhorar o Roo Code",
-		"helpImproveMessage": "O Roo Code coleta dados de erro e uso para nos ajudar a corrigir bugs e melhorar a extensão. Esta telemetria não coleta código, prompts ou informações pessoais. Você pode desativar isso nas <settingsLink>configurações</settingsLink>."
+		"helpImprove": "Ajude a melhorar o ThunderflowAI",
+		"helpImproveMessage": "O ThunderflowAI coleta dados de erro e uso para nos ajudar a corrigir bugs e melhorar a extensão. Esta telemetria não coleta código, prompts ou informações pessoais. Você pode desativar isso nas <settingsLink>configurações</settingsLink>."
 	},
 	"importSettings": "Importar configurações"
 }

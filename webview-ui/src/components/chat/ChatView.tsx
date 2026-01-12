@@ -40,7 +40,6 @@ import RooTips from "@src/components/welcome/RooTips"
 import { StandardTooltip } from "@src/components/ui"
 import { useAutoApprovalState } from "@src/hooks/useAutoApprovalState"
 import { useAutoApprovalToggles } from "@src/hooks/useAutoApprovalToggles"
-import { CloudUpsellDialog } from "@src/components/cloud/CloudUpsellDialog"
 
 import TelemetryBanner from "../common/TelemetryBanner"
 import VersionIndicator from "../common/VersionIndicator"
@@ -55,9 +54,6 @@ import SystemPromptWarning from "./SystemPromptWarning"
 import ProfileViolationWarning from "./ProfileViolationWarning"
 import { CheckpointWarning } from "./CheckpointWarning"
 import { QueuedMessages } from "./QueuedMessages"
-import DismissibleUpsell from "../common/DismissibleUpsell"
-import { useCloudUpsell } from "@src/hooks/useCloudUpsell"
-import { Cloud } from "lucide-react"
 
 export interface ChatViewProps {
 	isHidden: boolean
@@ -209,15 +205,6 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 	useEffect(() => {
 		clineAskRef.current = clineAsk
 	}, [clineAsk])
-
-	const {
-		isOpen: isUpsellOpen,
-		openUpsell,
-		closeUpsell,
-		handleConnect,
-	} = useCloudUpsell({
-		autoOpenOnAuth: false,
-	})
 
 	// Keep inputValueRef in sync with inputValue state
 	useEffect(() => {
@@ -1526,40 +1513,107 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				)
 			}
 
+			// Check if this is a checkpoint and determine line visibility
+			const isCheckpoint = messageOrGroup.say === "checkpoint_saved"
+			let showTopLine = false
+			let showBottomLine = false
+
+			if (isCheckpoint) {
+				// Check for previous checkpoint
+				for (let i = index - 1; i >= 0; i--) {
+					const prevItem = groupedMessages[i]
+					if (!Array.isArray(prevItem) && prevItem.say === "checkpoint_saved") {
+						showTopLine = true
+						break
+					}
+				}
+
+				// Check for next checkpoint
+				for (let i = index + 1; i < groupedMessages.length; i++) {
+					const nextItem = groupedMessages[i]
+					if (!Array.isArray(nextItem) && nextItem.say === "checkpoint_saved") {
+						showBottomLine = true
+						break
+					}
+				}
+			}
+
+			// Check if we need timeline connection for regular messages
+			const showTimeline = (() => {
+				if (isCheckpoint) return false
+
+				// Find the previous checkpoint
+				let prevCheckpointIndex = -1
+				for (let i = index - 1; i >= 0; i--) {
+					const prevItem = groupedMessages[i]
+					if (!Array.isArray(prevItem) && prevItem.say === "checkpoint_saved") {
+						prevCheckpointIndex = i
+						break
+					}
+				}
+
+				// Find the next checkpoint
+				let nextCheckpointIndex = -1
+				for (let i = index + 1; i < groupedMessages.length; i++) {
+					const nextItem = groupedMessages[i]
+					if (!Array.isArray(nextItem) && nextItem.say === "checkpoint_saved") {
+						nextCheckpointIndex = i
+						break
+					}
+				}
+
+				// Show timeline if between two checkpoints
+				return prevCheckpointIndex !== -1 && nextCheckpointIndex !== -1
+			})()
+
 			// regular message
 			return (
-				<ChatRow
-					key={messageOrGroup.ts}
-					message={messageOrGroup}
-					isExpanded={expandedRows[messageOrGroup.ts] || false}
-					onToggleExpand={toggleRowExpansion} // This was already stabilized
-					lastModifiedMessage={modifiedMessages.at(-1)} // Original direct access
-					isLast={index === groupedMessages.length - 1} // Original direct access
-					onHeightChange={handleRowHeightChange}
-					isStreaming={isStreaming}
-					onSuggestionClick={handleSuggestionClickInRow} // This was already stabilized
-					onBatchFileResponse={handleBatchFileResponse}
-					onFollowUpUnmount={handleFollowUpUnmount}
-					isFollowUpAnswered={messageOrGroup.isAnswered === true || messageOrGroup.ts === currentFollowUpTs}
-					editable={
-						messageOrGroup.type === "ask" &&
-						messageOrGroup.ask === "tool" &&
-						(() => {
-							let tool: any = {}
-							try {
-								tool = JSON.parse(messageOrGroup.text || "{}")
-							} catch (_) {
-								if (messageOrGroup.text?.includes("updateTodoList")) {
-									tool = { tool: "updateTodoList" }
-								}
+				<div className="relative">
+					{showTimeline && (
+						<div
+							className="absolute w-px bg-blue-400"
+							style={{ left: "19px", height: "100%", zIndex: 1 }}
+						/>
+					)}
+					<div className={showTimeline ? "ml-4" : ""}>
+						<ChatRow
+							key={messageOrGroup.ts}
+							message={messageOrGroup}
+							isExpanded={expandedRows[messageOrGroup.ts] || false}
+							onToggleExpand={toggleRowExpansion} // This was already stabilized
+							lastModifiedMessage={modifiedMessages.at(-1)} // Original direct access
+							isLast={index === groupedMessages.length - 1} // Original direct access
+							onHeightChange={handleRowHeightChange}
+							isStreaming={isStreaming}
+							onSuggestionClick={handleSuggestionClickInRow} // This was already stabilized
+							onBatchFileResponse={handleBatchFileResponse}
+							onFollowUpUnmount={handleFollowUpUnmount}
+							isFollowUpAnswered={
+								messageOrGroup.isAnswered === true || messageOrGroup.ts === currentFollowUpTs
 							}
-							if (tool.tool === "updateTodoList" && alwaysAllowUpdateTodoList) {
-								return false
+							showTopLine={showTopLine}
+							showBottomLine={showBottomLine}
+							editable={
+								messageOrGroup.type === "ask" &&
+								messageOrGroup.ask === "tool" &&
+								(() => {
+									let tool: any = {}
+									try {
+										tool = JSON.parse(messageOrGroup.text || "{}")
+									} catch (_) {
+										if (messageOrGroup.text?.includes("updateTodoList")) {
+											tool = { tool: "updateTodoList" }
+										}
+									}
+									if (tool.tool === "updateTodoList" && alwaysAllowUpdateTodoList) {
+										return false
+									}
+									return tool.tool === "updateTodoList" && enableButtons && !!primaryButtonText
+								})()
 							}
-							return tool.tool === "updateTodoList" && enableButtons && !!primaryButtonText
-						})()
-					}
-				/>
+						/>
+					</div>
+				</div>
 			)
 		},
 		[
@@ -1840,28 +1894,6 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						/>
 
 						<RooHero />
-
-						<div className="mb-2.5">
-							{cloudIsAuthenticated || taskHistory.length < 4 ? (
-								<RooTips />
-							) : (
-								<>
-									<DismissibleUpsell
-										upsellId="taskList"
-										icon={<Cloud className="size-4 mt-0.5 shrink-0" />}
-										onClick={() => openUpsell()}
-										dismissOnClick={false}
-										className="bg-vscode-editor-background p-4 !text-base">
-										<Trans
-											i18nKey="cloud:upsell.taskList"
-											components={{
-												learnMoreLink: <VSCodeLink href="#" />,
-											}}
-										/>
-									</DismissibleUpsell>
-								</>
-							)}
-						</div>
 						{/* Show the task history preview if expanded and tasks exist */}
 						{taskHistory.length > 0 && isExpanded && <HistoryPreview />}
 					</div>
@@ -1891,7 +1923,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 					</div>
 					{areButtonsVisible && (
 						<div
-							className={`flex h-9 items-center mb-1 px-[15px] ${
+							className={`flex h-auto items-center mb-1 px-3 sm:px-[15px] ${
 								showScrollToBottom
 									? "opacity-100"
 									: enableButtons || (isStreaming && !didClickCancel)
@@ -1912,60 +1944,114 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 								</StandardTooltip>
 							) : (
 								<>
-									{primaryButtonText && !isStreaming && (
-										<StandardTooltip
-											content={
-												primaryButtonText === t("chat:retry.title")
-													? t("chat:retry.tooltip")
-													: primaryButtonText === t("chat:save.title")
-														? t("chat:save.tooltip")
-														: primaryButtonText === t("chat:approve.title")
-															? t("chat:approve.tooltip")
-															: primaryButtonText === t("chat:runCommand.title")
-																? t("chat:runCommand.tooltip")
-																: primaryButtonText === t("chat:startNewTask.title")
-																	? t("chat:startNewTask.tooltip")
-																	: primaryButtonText === t("chat:resumeTask.title")
-																		? t("chat:resumeTask.tooltip")
-																		: primaryButtonText ===
-																			  t("chat:proceedAnyways.title")
-																			? t("chat:proceedAnyways.tooltip")
-																			: primaryButtonText ===
-																				  t("chat:proceedWhileRunning.title")
-																				? t("chat:proceedWhileRunning.tooltip")
-																				: undefined
-											}>
-											<VSCodeButton
-												appearance="primary"
-												disabled={!enableButtons}
-												className={secondaryButtonText ? "flex-1 mr-[6px]" : "flex-[2] mr-0"}
-												onClick={() => handlePrimaryButtonClick(inputValue, selectedImages)}>
-												{primaryButtonText}
-											</VSCodeButton>
-										</StandardTooltip>
-									)}
-									{(secondaryButtonText || isStreaming) && (
-										<StandardTooltip
-											content={
-												isStreaming
-													? t("chat:cancel.tooltip")
-													: secondaryButtonText === t("chat:startNewTask.title")
-														? t("chat:startNewTask.tooltip")
-														: secondaryButtonText === t("chat:reject.title")
-															? t("chat:reject.tooltip")
-															: secondaryButtonText === t("chat:terminate.title")
-																? t("chat:terminate.tooltip")
-																: undefined
-											}>
-											<VSCodeButton
-												appearance="secondary"
-												disabled={!enableButtons && !(isStreaming && !didClickCancel)}
-												className={isStreaming ? "flex-[2] ml-0" : "flex-1 ml-[6px]"}
-												onClick={() => handleSecondaryButtonClick(inputValue, selectedImages)}>
-												{isStreaming ? t("chat:cancel.title") : secondaryButtonText}
-											</VSCodeButton>
-										</StandardTooltip>
-									)}
+									<div className="flex gap-2 w-full">
+										{primaryButtonText && !isStreaming && (
+											<StandardTooltip content="Click to give permission and approve this action">
+												<button
+													disabled={!enableButtons}
+													className={`flex items-center justify-center gap-2 py-2 rounded-full transition-all duration-300 backdrop-blur-sm shadow-lg disabled:opacity-50 disabled:cursor-not-allowed ${
+														clineAsk === "completion_result" ||
+														clineAsk === "resume_completed_task"
+															? "bg-gradient-to-r from-blue-500/20 to-blue-600/20 border border-blue-500/30 hover:from-blue-500/30 hover:to-blue-600/30 shadow-blue-500/10"
+															: "bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 hover:from-green-500/30 hover:to-emerald-500/30 shadow-green-500/10"
+													} ${
+														secondaryButtonText
+															? "flex-1 px-3 sm:px-4"
+															: "flex-[2] px-4 sm:px-6"
+													}`}
+													onClick={() =>
+														handlePrimaryButtonClick(inputValue, selectedImages)
+													}>
+													{clineAsk === "completion_result" ||
+													clineAsk === "resume_completed_task" ? (
+														<svg
+															className="w-4 h-4 text-blue-400 flex-shrink-0"
+															fill="currentColor"
+															viewBox="0 0 20 20">
+															<path
+																fillRule="evenodd"
+																d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+																clipRule="evenodd"
+															/>
+														</svg>
+													) : (
+														<svg
+															className="w-4 h-4 text-green-400 flex-shrink-0"
+															fill="currentColor"
+															viewBox="0 0 20 20">
+															<path
+																fillRule="evenodd"
+																d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+																clipRule="evenodd"
+															/>
+														</svg>
+													)}
+													<span
+														className={`text-sm font-medium ${
+															clineAsk === "completion_result" ||
+															clineAsk === "resume_completed_task"
+																? "text-blue-300"
+																: "text-green-300"
+														}`}>
+														{primaryButtonText}
+													</span>
+												</button>
+											</StandardTooltip>
+										)}
+										{(secondaryButtonText || isStreaming) && (
+											<StandardTooltip
+												content={
+													isStreaming
+														? "Click to cancel the current operation"
+														: "Click to deny permission and reject this action"
+												}>
+												<button
+													disabled={!enableButtons && !(isStreaming && !didClickCancel)}
+													className={`flex items-center justify-center gap-2 py-2 rounded-full bg-gradient-to-r from-red-500/20 to-rose-500/20 border border-red-500/30 hover:from-red-500/30 hover:to-rose-500/30 transition-all duration-300 backdrop-blur-sm shadow-lg shadow-red-500/10 disabled:opacity-50 disabled:cursor-not-allowed ${
+														primaryButtonText
+															? "flex-1 px-3 sm:px-4"
+															: "flex-[2] px-4 sm:px-6"
+													}`}
+													onClick={() =>
+														handleSecondaryButtonClick(inputValue, selectedImages)
+													}>
+													{isStreaming ? (
+														<>
+															<svg
+																className="w-4 h-4 text-red-400 flex-shrink-0"
+																fill="currentColor"
+																viewBox="0 0 20 20">
+																<path
+																	fillRule="evenodd"
+																	d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z"
+																	clipRule="evenodd"
+																/>
+															</svg>
+															<span className="text-sm font-medium text-red-300">
+																Cancel
+															</span>
+														</>
+													) : (
+														<>
+															<svg
+																className="w-4 h-4 text-red-400 flex-shrink-0"
+																fill="currentColor"
+																viewBox="0 0 20 20">
+																<path
+																	fillRule="evenodd"
+																	d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+																	clipRule="evenodd"
+																/>
+															</svg>
+															<span className="text-sm font-medium text-red-300">
+																Deny
+															</span>
+														</>
+													)}
+												</button>
+											</StandardTooltip>
+										)}
+									</div>
 								</>
 							)}
 						</div>
@@ -2018,7 +2104,6 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			)}
 
 			<div id="roo-portal" />
-			<CloudUpsellDialog open={isUpsellOpen} onOpenChange={closeUpsell} onConnect={handleConnect} />
 		</div>
 	)
 }

@@ -54,8 +54,8 @@ Mentionnez l'alignement avec ces domaines dans vos PRs.
 
 ### 3. Rejoignez la communauté Roo Code
 
-- **Principal :** Rejoignez notre [Discord](https://discord.gg/roocode) et envoyez un DM à **Hannes Rudolph (`hrudolph`)**.
-- **Alternative :** Les contributeurs expérimentés peuvent s'engager directement via les [Projets GitHub](https://github.com/orgs/RooCodeInc/projects/1).
+- **Principal :** Rejoignez notre [Discord](https://discord.gg/ThunderflowAI) et envoyez un DM à **Hannes Rudolph (`hrudolph`)**.
+- **Alternative :** Les contributeurs expérimentés peuvent s'engager directement via les [Projets GitHub](https://github.com/orgs/ThunderflowAI Inc/projects/1).
 
 ## Trouver et planifier votre contribution
 
@@ -69,26 +69,26 @@ Mentionnez l'alignement avec ces domaines dans vos PRs.
 
 Toutes les contributions commencent par une Issue GitHub en utilisant nos modèles simples.
 
-- **Vérifiez les issues existantes** : Recherchez dans les [Issues GitHub](https://github.com/RooCodeInc/Roo-Code/issues).
+- **Vérifiez les issues existantes** : Recherchez dans les [Issues GitHub](https://github.com/ThunderflowAI Inc/Roo-Code/issues).
 - **Créez une issue** en utilisant :
     - **Améliorations :** Modèle "Demande d'amélioration" (langage simple axé sur l'avantage pour l'utilisateur).
     - **Bugs :** Modèle "Rapport de bug" (reproduction minimale + attendu vs réel + version).
-- **Vous voulez y travailler ?** Commentez "Claiming" sur l'issue et envoyez un DM à **Hannes Rudolph (`hrudolph`)** sur [Discord](https://discord.gg/roocode) pour être assigné. L'assignation sera confirmée dans le fil de discussion.
+- **Vous voulez y travailler ?** Commentez "Claiming" sur l'issue et envoyez un DM à **Hannes Rudolph (`hrudolph`)** sur [Discord](https://discord.gg/ThunderflowAI) pour être assigné. L'assignation sera confirmée dans le fil de discussion.
 - **Les PRs doivent être liées à l'issue.** Les PRs non liées peuvent être fermées.
 
 ### Décider sur quoi travailler
 
-- Consultez le [Projet GitHub](https://github.com/orgs/RooCodeInc/projects/1) pour les issues "Issue [Non assignée]".
-- Pour la documentation, visitez [Roo Code Docs](https://github.com/RooCodeInc/Roo-Code-Docs).
+- Consultez le [Projet GitHub](https://github.com/orgs/ThunderflowAI Inc/projects/1) pour les issues "Issue [Non assignée]".
+- Pour la documentation, visitez [Roo Code Docs](https://github.com/ThunderflowAI Inc/Roo-Code-Docs).
 
 ### Signaler des bugs
 
 - Vérifiez d'abord les rapports existants.
-- Créez un nouveau bug en utilisant le [modèle "Rapport de bug"](https://github.com/RooCodeInc/Roo-Code/issues/new/choose) avec :
+- Créez un nouveau bug en utilisant le [modèle "Rapport de bug"](https://github.com/ThunderflowAI Inc/Roo-Code/issues/new/choose) avec :
     - Des étapes de reproduction claires et numérotées
     - Résultat attendu vs réel
     - Version de Roo Code (requise) ; fournisseur/modèle d'API si pertinent
-- **Problèmes de sécurité** : Signalez-les en privé via les [avis de sécurité](https://github.com/RooCodeInc/Roo-Code/security/advisories/new).
+- **Problèmes de sécurité** : Signalez-les en privé via les [avis de sécurité](https://github.com/ThunderflowAI Inc/Roo-Code/security/advisories/new).
 
 ## Processus de développement et de soumission
 
@@ -126,7 +126,7 @@ pnpm install
 
 ### Politique de Pull Request
 
-- Doit faire référence à une Issue GitHub assignée. Pour être assigné : commentez "Claiming" sur l'issue et envoyez un DM à **Hannes Rudolph (`hrudolph`)** sur [Discord](https://discord.gg/roocode). L'assignation sera confirmée dans le fil de discussion.
+- Doit faire référence à une Issue GitHub assignée. Pour être assigné : commentez "Claiming" sur l'issue et envoyez un DM à **Hannes Rudolph (`hrudolph`)** sur [Discord](https://discord.gg/ThunderflowAI). L'assignation sera confirmée dans le fil de discussion.
 - Les PRs non liées peuvent être fermées.
 - Les PRs doivent passer les tests d'intégration continue, s'aligner sur la feuille de route et avoir une documentation claire.
 

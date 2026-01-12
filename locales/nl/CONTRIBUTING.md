@@ -54,8 +54,8 @@ Vermeld de afstemming met deze gebieden in je PR's.
 
 ### 3. Word lid van de Roo Code-community
 
-- **Primair:** Word lid van onze [Discord](https://discord.gg/roocode) en stuur een DM naar **Hannes Rudolph (`hrudolph`)**.
-- **Alternatief:** Ervaren bijdragers kunnen rechtstreeks deelnemen via [GitHub Projects](https://github.com/orgs/RooCodeInc/projects/1).
+- **Primair:** Word lid van onze [Discord](https://discord.gg/ThunderflowAI) en stuur een DM naar **Hannes Rudolph (`hrudolph`)**.
+- **Alternatief:** Ervaren bijdragers kunnen rechtstreeks deelnemen via [GitHub Projects](https://github.com/orgs/ThunderflowAI Inc/projects/1).
 
 ## Je bijdrage vinden en plannen
 
@@ -69,26 +69,26 @@ Vermeld de afstemming met deze gebieden in je PR's.
 
 Alle bijdragen beginnen met een GitHub Issue met behulp van onze slanke sjablonen.
 
-- **Controleer bestaande issues**: Zoek in [GitHub Issues](https://github.com/RooCodeInc/Roo-Code/issues).
+- **Controleer bestaande issues**: Zoek in [GitHub Issues](https://github.com/ThunderflowAI Inc/Roo-Code/issues).
 - **Maak een issue** aan met:
     - **Verbeteringen:** sjabloon "Verbeteringsverzoek" (eenvoudige taal gericht op gebruikersvoordeel).
     - **Bugs:** sjabloon "Bugrapport" (minimale repro + verwacht vs. feitelijk + versie).
-- **Wil je eraan werken?** Reageer met "Claiming" op de issue en stuur een DM naar **Hannes Rudolph (`hrudolph`)** op [Discord](https://discord.gg/roocode) om toegewezen te worden. De toewijzing wordt in de thread bevestigd.
+- **Wil je eraan werken?** Reageer met "Claiming" op de issue en stuur een DM naar **Hannes Rudolph (`hrudolph`)** op [Discord](https://discord.gg/ThunderflowAI) om toegewezen te worden. De toewijzing wordt in de thread bevestigd.
 - **PR's moeten naar de issue linken.** Niet-gekoppelde PR's kunnen worden gesloten.
 
 ### Beslissen waaraan je wilt werken
 
-- Controleer het [GitHub Project](https://github.com/orgs/RooCodeInc/projects/1) voor "Issue [Niet-toegewezen]" issues.
-- Ga voor documentatie naar [Roo Code Docs](https://github.com/RooCodeInc/Roo-Code-Docs).
+- Controleer het [GitHub Project](https://github.com/orgs/ThunderflowAI Inc/projects/1) voor "Issue [Niet-toegewezen]" issues.
+- Ga voor documentatie naar [Roo Code Docs](https://github.com/ThunderflowAI Inc/Roo-Code-Docs).
 
 ### Bugs rapporteren
 
 - Controleer eerst bestaande rapporten.
-- Maak een nieuwe bug aan met het ["Bugrapport"-sjabloon](https://github.com/RooCodeInc/Roo-Code/issues/new/choose) met:
+- Maak een nieuwe bug aan met het ["Bugrapport"-sjabloon](https://github.com/ThunderflowAI Inc/Roo-Code/issues/new/choose) met:
     - Duidelijke, genummerde reproductiestappen
     - Verwacht vs. feitelijk resultaat
     - Roo Code-versie (vereist); API-provider/model indien relevant
-- **Beveiligingsproblemen**: Rapporteer privé via [beveiligingsadviezen](https://github.com/RooCodeInc/Roo-Code/security/advisories/new).
+- **Beveiligingsproblemen**: Rapporteer privé via [beveiligingsadviezen](https://github.com/ThunderflowAI Inc/Roo-Code/security/advisories/new).
 
 ## Ontwikkelings- en indieningsproces
 
@@ -126,7 +126,7 @@ pnpm install
 
 ### Pull Request-beleid
 
-- Moet verwijzen naar een toegewezen GitHub Issue. Om toegewezen te worden: reageer met "Claiming" op de issue en stuur een DM naar **Hannes Rudolph (`hrudolph`)** op [Discord](https://discord.gg/roocode). De toewijzing wordt in de thread bevestigd.
+- Moet verwijzen naar een toegewezen GitHub Issue. Om toegewezen te worden: reageer met "Claiming" op de issue en stuur een DM naar **Hannes Rudolph (`hrudolph`)** op [Discord](https://discord.gg/ThunderflowAI). De toewijzing wordt in de thread bevestigd.
 - Niet-gekoppelde PR's kunnen worden gesloten.
 - PR's moeten slagen voor CI-tests, in lijn zijn met de roadmap en duidelijke documentatie hebben.
 

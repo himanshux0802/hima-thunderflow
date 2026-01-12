@@ -1,6 +1,6 @@
 {
-	"greeting": "Roo Code'a Hoş Geldin!",
-	"introduction": "Yerleşik ve genişletilebilir Modlar yelpazesiyle Roo Code, daha önce hiç olmadığı gibi planlama, mimari tasarım, kodlama, hata ayıklama ve üretkenliğini artırmanı sağlar.",
+	"greeting": "ThunderflowAI'a Hoş Geldin!",
+	"introduction": "Yerleşik ve genişletilebilir Modlar yelpazesiyle ThunderflowAI, daha önce hiç olmadığı gibi planlama, mimari tasarım, kodlama, hata ayıklama ve üretkenliğini artırmanı sağlar.",
 	"notice": "Başlamak için bu eklentinin bir API sağlayıcısına ihtiyacı var.",
 	"start": "Hadi başlayalım!",
 	"routers": {
@@ -13,15 +13,15 @@
 		},
 		"roo": {
 			"description": "Başlamak için en iyi ücretsiz modeller",
-			"incentive": "Roo'yu ücretsiz dene"
+			"incentive": "ThunderflowAI'yı ücretsiz dene"
 		}
 	},
-	"chooseProvider": "Sihirini yapabilmesi için Roo'nun bir API anahtarına ihtiyacı var.",
+	"chooseProvider": "Sihirini yapabilmesi için ThunderflowAI'nın bir API anahtarına ihtiyacı var.",
 	"startRouter": "Bir LLM yönlendiricisi kullanmanı öneririz:",
 	"startCustom": "Veya kendi API anahtarını kullanabilirsin:",
 	"telemetry": {
-		"helpImprove": "Roo Code'u Geliştirmeye Yardım Et",
-		"helpImproveMessage": "Roo Code, hataları düzeltmemize ve uzantıyı geliştirmemize yardımcı olmak için hata ve kullanım verilerini toplar. Bu telemetri kod, prompt veya kişisel bilgi toplamaz. Bunu <settingsLink>ayarlar</settingsLink>dan kapatabilirsin."
+		"helpImprove": "ThunderflowAI'yı Geliştirmeye Yardım Et",
+		"helpImproveMessage": "ThunderflowAI, hataları düzeltmemize ve uzantıyı geliştirmemize yardımcı olmak için hata ve kullanım verilerini toplar. Bu telemetri kod, prompt veya kişisel bilgi toplamaz. Bunu <settingsLink>ayarlar</settingsLink>dan kapatabilirsin."
 	},
 	"importSettings": "Ayarları İçe Aktar"
 }

@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=RooVeterinaryInc.roo-cline"><img src="https://img.shields.io/visual-studio-marketplace/v/RooVeterinaryInc.roo-cline.svg?label=VS%20Code&color=%23007ACC&style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=ThunderflowAI.roo-cline"><img src="https://img.shields.io/visual-studio-marketplace/v/ThunderflowAI.roo-cline.svg?label=VS%20Code&color=%23007ACC&style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code"></a>
   <a href="https://x.com/roo_code"><img src="https://img.shields.io/badge/roo_code-000000?style=flat&logo=x&logoColor=white" alt="X"></a>
-  <a href="https://youtube.com/@roocodeyt?feature=shared"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube"></a>
-  <a href="https://discord.gg/roocode"><img src="https://img.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Join Discord"></a>
-  <a href="https://www.reddit.com/r/RooCode/"><img src="https://img.shields.io/badge/Join%20r%2FRooCode-FF4500?style=flat&logo=reddit&logoColor=white" alt="Join r/RooCode"></a>
+  <a href="https://youtube.com/@ThunderflowAI yt?feature=shared"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube"></a>
+  <a href="https://discord.gg/ThunderflowAI "><img src="https://img.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Join Discord"></a>
+  <a href="https://www.reddit.com/r/ThunderflowAI /"><img src="https://img.shields.io/badge/Join%20r%2FThunderflowAI -FF4500?style=flat&logo=reddit&logoColor=white" alt="Join r/ThunderflowAI "></a>
 </p>
 <p align="center">
-  <em>Получить быструю помощь → <a href="https://discord.gg/roocode">Присоединяйтесь к Discord</a> • Предпочитаете асинхронный режим? → <a href="https://www.reddit.com/r/RooCode/">Присоединяйтесь к r/RooCode</a></em>
+  <em>Получить быструю помощь → <a href="https://discord.gg/ThunderflowAI ">Присоединяйтесь к Discord</a> • Предпочитаете асинхронный режим? → <a href="https://www.reddit.com/r/ThunderflowAI /">Присоединяйтесь к r/ThunderflowAI </a></em>
 </p>
 
 # Roo Code
@@ -35,7 +35,7 @@
 - [简体中文](../zh-CN/README.md)
 - [繁體中文](../zh-TW/README.md)
 - ...
-    </details>
+      </details>
 
 ---
 
@@ -60,7 +60,7 @@ Roo Code адаптируется к вашему стилю работы, а н
 - Пользовательские режимы: создавайте специализированные режимы для вашей команды или рабочего процесса
 - Roomote Control: Roomote Control позволяет удаленно управлять задачами, запущенными в вашей локальной инстансе VS Code.
 
-Подробнее: [Использование режимов](https://docs.roocode.com/basic-usage/using-modes) • [Пользовательские режимы](https://docs.roocode.com/advanced-usage/custom-modes) • [Roomote Control](https://docs.roocode.com/roo-code-cloud/roomote-control)
+Подробнее: [Использование режимов](https://docs.ThunderflowAI .com/basic-usage/using-modes) • [Пользовательские режимы](https://docs.ThunderflowAI .com/advanced-usage/custom-modes) • [Roomote Control](https://docs.ThunderflowAI .com/roo-code-cloud/roomote-control)
 
 ## Обучающие видео и видео о функциях
 
@@ -73,17 +73,17 @@ Roo Code адаптируется к вашему стилю работы, а н
 
 </div>
 <p align="center">
-<a href="https://docs.roocode.com/tutorial-videos">Больше коротких обучающих видео и видео о функциях...</a>
+<a href="https://docs.ThunderflowAI .com/tutorial-videos">Больше коротких обучающих видео и видео о функциях...</a>
 </p>
 
 ## Ресурсы
 
-- **[Документация](https://docs.roocode.com):** Официальное руководство по установке, настройке и освоению Roo Code.
-- **[Канал на YouTube](https://youtube.com/@roocodeyt?feature=shared):** Смотрите обучающие видео и функции в действии.
-- **[Сервер Discord](https://discord.gg/roocode):** Присоединяйтесь к сообществу для получения помощи и обсуждений в реальном времени.
-- **[Сообщество Reddit](https://www.reddit.com/r/RooCode):** Делитесь своим опытом и смотрите, что создают другие.
-- **[Проблемы на GitHub](https://github.com/RooCodeInc/Roo-Code/issues):** Сообщайте об ошибках и отслеживайте разработку.
-- **[Запросы на новые функции](https://github.com/RooCodeInc/Roo-Code/discussions/categories/feature-requests?discussions_q=is%3Aopen+category%3A%22Feature+Requests%22+sort%3Atop):** Есть идея? Поделитесь ею с разработчиками.
+- **[Документация](https://docs.ThunderflowAI .com):** Официальное руководство по установке, настройке и освоению Roo Code.
+- **[Канал на YouTube](https://youtube.com/@ThunderflowAI yt?feature=shared):** Смотрите обучающие видео и функции в действии.
+- **[Сервер Discord](https://discord.gg/ThunderflowAI):** Присоединяйтесь к сообществу для получения помощи и обсуждений в реальном времени.
+- **[Сообщество Reddit](https://www.reddit.com/r/ThunderflowAI):** Делитесь своим опытом и смотрите, что создают другие.
+- **[Проблемы на GitHub](https://github.com/ThunderflowAI Inc/Roo-Code/issues):** Сообщайте об ошибках и отслеживайте разработку.
+- **[Запросы на новые функции](https://github.com/ThunderflowAI Inc/Roo-Code/discussions/categories/feature-requests?discussions_q=is%3Aopen+category%3A%22Feature+Requests%22+sort%3Atop):** Есть идея? Поделитесь ею с разработчиками.
 
 ---
 
@@ -92,7 +92,7 @@ Roo Code адаптируется к вашему стилю работы, а н
 1. **Клонируйте** репозиторий:
 
 ```sh
-git clone https://github.com/RooCodeInc/Roo-Code.git
+git clone https://github.com/ThunderflowAI Inc/Roo-Code.git
 ```
 
 2. **Установите зависимости**:
@@ -173,7 +173,7 @@ pnpm install:vsix [-y] [--editor=<command>]
 
 <!-- START CONTRIBUTORS SECTION - AUTO-GENERATED, DO NOT EDIT MANUALLY -->
 
-[![Contributors](https://contrib.rocks/image?repo=RooCodeInc/roo-code&max=120&columns=12&cacheBust=0000000000)](https://github.com/RooCodeInc/roo-code/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=ThunderflowAI Inc/roo-code&max=120&columns=12&cacheBust=0000000000)](https://github.com/ThunderflowAI Inc/roo-code/graphs/contributors)
 
 <!-- END CONTRIBUTORS SECTION -->
 
@@ -183,4 +183,4 @@ pnpm install:vsix [-y] [--editor=<command>]
 
 ---
 
-**Наслаждайтесь Roo Code!** Независимо от того, будете ли вы держать его на коротком поводке или позволите ему действовать автономно, мы с нетерпением ждем, что вы создадите. Если у вас есть вопросы или идеи по поводу функций, заходите в наше [сообщество на Reddit](https://www.reddit.com/r/RooCode/) или [Discord](https://discord.gg/roocode). Приятного кодирования!
+**Наслаждайтесь Roo Code!** Независимо от того, будете ли вы держать его на коротком поводке или позволите ему действовать автономно, мы с нетерпением ждем, что вы создадите. Если у вас есть вопросы или идеи по поводу функций, заходите в наше [сообщество на Reddit](https://www.reddit.com/r/ThunderflowAI /) или [Discord](https://discord.gg/ThunderflowAI). Приятного кодирования!

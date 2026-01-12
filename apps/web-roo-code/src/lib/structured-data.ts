@@ -77,7 +77,7 @@ export function getStructuredData(): StructuredDataGraph {
 			width: 512,
 			height: 512,
 		},
-		alternateName: ["RooCode"],
+		alternateName: ["ThunderflowAI "],
 		sameAs: [
 			EXTERNAL_LINKS.GITHUB,
 			EXTERNAL_LINKS.MARKETPLACE,
@@ -94,7 +94,7 @@ export function getStructuredData(): StructuredDataGraph {
 		"@id": `${SEO.url}#website`,
 		url: SEO.url,
 		name: SEO.name,
-		alternateName: ["RooCode"],
+		alternateName: ["ThunderflowAI "],
 		publisher: { "@id": orgId },
 	}
 

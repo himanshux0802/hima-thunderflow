@@ -144,162 +144,174 @@ const PromptsSettings = ({
 			</SectionHeader>
 
 			<Section>
-				<div>
-					<Select
-						value={activeSupportOption}
-						onValueChange={(type) => setActiveSupportOption(type as SupportPromptType)}>
-						<SelectTrigger className="w-full" data-testid="support-prompt-select-trigger">
-							<SelectValue placeholder={t("settings:common.select")} />
-						</SelectTrigger>
-						<SelectContent>
-							{Object.keys(supportPrompt.default).map((type) => (
-								<SelectItem key={type} value={type} data-testid={`${type}-option`}>
-									{t(`prompts:supportPrompts.types.${type}.label`)}
-								</SelectItem>
-							))}
-						</SelectContent>
-					</Select>
-					<div className="text-sm text-vscode-descriptionForeground mt-1">
-						{t(`prompts:supportPrompts.types.${activeSupportOption}.description`)}
-					</div>
-				</div>
-
-				<div key={activeSupportOption} className="mt-4">
-					<div className="flex justify-between items-center mb-1">
-						<label className="block font-medium">{t("prompts:supportPrompts.prompt")}</label>
-						<StandardTooltip
-							content={t("prompts:supportPrompts.resetPrompt", {
-								promptType: activeSupportOption,
-							})}>
-							<Button variant="ghost" size="icon" onClick={() => handleSupportReset(activeSupportOption)}>
-								<span className="codicon codicon-discard"></span>
-							</Button>
-						</StandardTooltip>
-					</div>
-
-					<VSCodeTextArea
-						resize="vertical"
-						value={getSupportPromptValue(activeSupportOption)}
-						onInput={(e) => {
-							const value =
-								(e as unknown as CustomEvent)?.detail?.target?.value ??
-								((e as any).target as HTMLTextAreaElement).value
-							updateSupportPrompt(activeSupportOption, value)
-						}}
-						rows={6}
-						className="w-full"
-					/>
-
-					{(activeSupportOption === "ENHANCE" || activeSupportOption === "CONDENSE") && (
-						<div className="mt-4 flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
-							<div>
-								<label className="block font-medium mb-1">
-									{activeSupportOption === "ENHANCE"
-										? t("prompts:supportPrompts.enhance.apiConfiguration")
-										: t("prompts:supportPrompts.condense.apiConfiguration")}
-								</label>
-								<Select
-									value={
-										activeSupportOption === "ENHANCE"
-											? enhancementApiConfigId || "-"
-											: condensingApiConfigId || "-"
-									}
-									onValueChange={(value) => {
-										const newConfigId = value === "-" ? "" : value
-										if (activeSupportOption === "ENHANCE") {
-											setEnhancementApiConfigId(newConfigId)
-											vscode.postMessage({
-												type: "enhancementApiConfigId",
-												text: value,
-											})
-										} else {
-											setCondensingApiConfigId(newConfigId)
-											vscode.postMessage({
-												type: "condensingApiConfigId",
-												text: newConfigId,
-											})
-										}
-									}}>
-									<SelectTrigger data-testid="api-config-select" className="w-full">
-										<SelectValue
-											placeholder={
-												activeSupportOption === "ENHANCE"
-													? t("prompts:supportPrompts.enhance.useCurrentConfig")
-													: t("prompts:supportPrompts.condense.useCurrentConfig")
-											}
-										/>
-									</SelectTrigger>
-									<SelectContent>
-										<SelectItem value="-">
-											{activeSupportOption === "ENHANCE"
-												? t("prompts:supportPrompts.enhance.useCurrentConfig")
-												: t("prompts:supportPrompts.condense.useCurrentConfig")}
-										</SelectItem>
-										{(listApiConfigMeta || []).map((config) => (
-											<SelectItem
-												key={config.id}
-												value={config.id}
-												data-testid={`${config.id}-option`}>
-												{config.name}
-											</SelectItem>
-										))}
-									</SelectContent>
-								</Select>
-								<div className="text-sm text-vscode-descriptionForeground mt-1">
-									{activeSupportOption === "ENHANCE"
-										? t("prompts:supportPrompts.enhance.apiConfigDescription")
-										: t("prompts:supportPrompts.condense.apiConfigDescription")}
-								</div>
-							</div>
-
-							{activeSupportOption === "ENHANCE" && (
-								<>
-									<div>
-										<VSCodeCheckbox
-											checked={includeTaskHistoryInEnhance}
-											onChange={(e: any) => {
-												const value = e.target.checked
-												setIncludeTaskHistoryInEnhance(value)
-												vscode.postMessage({
-													type: "includeTaskHistoryInEnhance",
-													bool: value,
-												})
-											}}>
-											<span className="font-medium">
-												{t("prompts:supportPrompts.enhance.includeTaskHistory")}
-											</span>
-										</VSCodeCheckbox>
-										<div className="text-vscode-descriptionForeground text-sm mt-1 mb-3">
-											{t("prompts:supportPrompts.enhance.includeTaskHistoryDescription")}
-										</div>
-									</div>
-
-									<div>
-										<label className="block font-medium mb-1">
-											{t("prompts:supportPrompts.enhance.testEnhancement")}
-										</label>
-										<VSCodeTextArea
-											resize="vertical"
-											value={testPrompt}
-											onChange={(e) => setTestPrompt((e.target as HTMLTextAreaElement).value)}
-											placeholder={t("prompts:supportPrompts.enhance.testPromptPlaceholder")}
-											rows={3}
-											className="w-full"
-											data-testid="test-prompt-textarea"
-										/>
-										<div className="mt-2 flex justify-start items-center gap-2">
-											<Button
-												variant="default"
-												onClick={handleTestEnhancement}
-												disabled={isEnhancing}>
-												{t("prompts:supportPrompts.enhance.previewButton")}
-											</Button>
-										</div>
-									</div>
-								</>
-							)}
+				<div
+					style={{
+						padding: "12px",
+						borderRadius: "16px",
+						background: "linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+						border: "1px solid rgba(255, 255, 255, 0.1)",
+						boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+					}}>
+					<div>
+						<Select
+							value={activeSupportOption}
+							onValueChange={(type) => setActiveSupportOption(type as SupportPromptType)}>
+							<SelectTrigger className="w-full" data-testid="support-prompt-select-trigger">
+								<SelectValue placeholder={t("settings:common.select")} />
+							</SelectTrigger>
+							<SelectContent>
+								{Object.keys(supportPrompt.default).map((type) => (
+									<SelectItem key={type} value={type} data-testid={`${type}-option`}>
+										{t(`prompts:supportPrompts.types.${type}.label`)}
+									</SelectItem>
+								))}
+							</SelectContent>
+						</Select>
+						<div className="text-sm text-vscode-descriptionForeground mt-1">
+							{t(`prompts:supportPrompts.types.${activeSupportOption}.description`)}
 						</div>
-					)}
+					</div>
+
+					<div key={activeSupportOption} className="mt-4">
+						<div className="flex justify-between items-center mb-1">
+							<label className="block font-medium">{t("prompts:supportPrompts.prompt")}</label>
+							<StandardTooltip
+								content={t("prompts:supportPrompts.resetPrompt", {
+									promptType: activeSupportOption,
+								})}>
+								<Button
+									variant="ghost"
+									size="icon"
+									onClick={() => handleSupportReset(activeSupportOption)}>
+									<span className="codicon codicon-discard"></span>
+								</Button>
+							</StandardTooltip>
+						</div>
+
+						<VSCodeTextArea
+							resize="vertical"
+							value={getSupportPromptValue(activeSupportOption)}
+							onInput={(e) => {
+								const value =
+									(e as unknown as CustomEvent)?.detail?.target?.value ??
+									((e as any).target as HTMLTextAreaElement).value
+								updateSupportPrompt(activeSupportOption, value)
+							}}
+							rows={6}
+							className="w-full"
+						/>
+
+						{(activeSupportOption === "ENHANCE" || activeSupportOption === "CONDENSE") && (
+							<div className="mt-4 flex flex-col gap-3 pl-3 border-l-2 border-vscode-button-background">
+								<div>
+									<label className="block font-medium mb-1">
+										{activeSupportOption === "ENHANCE"
+											? t("prompts:supportPrompts.enhance.apiConfiguration")
+											: t("prompts:supportPrompts.condense.apiConfiguration")}
+									</label>
+									<Select
+										value={
+											activeSupportOption === "ENHANCE"
+												? enhancementApiConfigId || "-"
+												: condensingApiConfigId || "-"
+										}
+										onValueChange={(value) => {
+											const newConfigId = value === "-" ? "" : value
+											if (activeSupportOption === "ENHANCE") {
+												setEnhancementApiConfigId(newConfigId)
+												vscode.postMessage({
+													type: "enhancementApiConfigId",
+													text: value,
+												})
+											} else {
+												setCondensingApiConfigId(newConfigId)
+												vscode.postMessage({
+													type: "condensingApiConfigId",
+													text: newConfigId,
+												})
+											}
+										}}>
+										<SelectTrigger data-testid="api-config-select" className="w-full">
+											<SelectValue
+												placeholder={
+													activeSupportOption === "ENHANCE"
+														? t("prompts:supportPrompts.enhance.useCurrentConfig")
+														: t("prompts:supportPrompts.condense.useCurrentConfig")
+												}
+											/>
+										</SelectTrigger>
+										<SelectContent>
+											<SelectItem value="-">
+												{activeSupportOption === "ENHANCE"
+													? t("prompts:supportPrompts.enhance.useCurrentConfig")
+													: t("prompts:supportPrompts.condense.useCurrentConfig")}
+											</SelectItem>
+											{(listApiConfigMeta || []).map((config) => (
+												<SelectItem
+													key={config.id}
+													value={config.id}
+													data-testid={`${config.id}-option`}>
+													{config.name}
+												</SelectItem>
+											))}
+										</SelectContent>
+									</Select>
+									<div className="text-sm text-vscode-descriptionForeground mt-1">
+										{activeSupportOption === "ENHANCE"
+											? t("prompts:supportPrompts.enhance.apiConfigDescription")
+											: t("prompts:supportPrompts.condense.apiConfigDescription")}
+									</div>
+								</div>
+
+								{activeSupportOption === "ENHANCE" && (
+									<>
+										<div>
+											<VSCodeCheckbox
+												checked={includeTaskHistoryInEnhance}
+												onChange={(e: any) => {
+													const value = e.target.checked
+													setIncludeTaskHistoryInEnhance(value)
+													vscode.postMessage({
+														type: "includeTaskHistoryInEnhance",
+														bool: value,
+													})
+												}}>
+												<span className="font-medium">
+													{t("prompts:supportPrompts.enhance.includeTaskHistory")}
+												</span>
+											</VSCodeCheckbox>
+											<div className="text-vscode-descriptionForeground text-sm mt-1 mb-3">
+												{t("prompts:supportPrompts.enhance.includeTaskHistoryDescription")}
+											</div>
+										</div>
+
+										<div>
+											<label className="block font-medium mb-1">
+												{t("prompts:supportPrompts.enhance.testEnhancement")}
+											</label>
+											<VSCodeTextArea
+												resize="vertical"
+												value={testPrompt}
+												onChange={(e) => setTestPrompt((e.target as HTMLTextAreaElement).value)}
+												placeholder={t("prompts:supportPrompts.enhance.testPromptPlaceholder")}
+												rows={3}
+												className="w-full"
+												data-testid="test-prompt-textarea"
+											/>
+											<div className="mt-2 flex justify-start items-center gap-2">
+												<Button
+													variant="default"
+													onClick={handleTestEnhancement}
+													disabled={isEnhancing}>
+													{t("prompts:supportPrompts.enhance.previewButton")}
+												</Button>
+											</div>
+										</div>
+									</>
+								)}
+							</div>
+						)}
+					</div>
 				</div>
 			</Section>
 		</div>

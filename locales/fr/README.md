@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=RooVeterinaryInc.roo-cline"><img src="https://img.shields.io/visual-studio-marketplace/v/RooVeterinaryInc.roo-cline.svg?label=VS%20Code&color=%23007ACC&style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=ThunderflowAI.roo-cline"><img src="https://img.shields.io/visual-studio-marketplace/v/ThunderflowAI.roo-cline.svg?label=VS%20Code&color=%23007ACC&style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code"></a>
   <a href="https://x.com/roo_code"><img src="https://img.shields.io/badge/roo_code-000000?style=flat&logo=x&logoColor=white" alt="X"></a>
-  <a href="https://youtube.com/@roocodeyt?feature=shared"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube"></a>
-  <a href="https://discord.gg/roocode"><img src="https://img.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Join Discord"></a>
-  <a href="https://www.reddit.com/r/RooCode/"><img src="https://img.shields.io/badge/Join%20r%2FRooCode-FF4500?style=flat&logo=reddit&logoColor=white" alt="Join r/RooCode"></a>
+  <a href="https://youtube.com/@ThunderflowAI yt?feature=shared"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube"></a>
+  <a href="https://discord.gg/ThunderflowAI "><img src="https://img.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Join Discord"></a>
+  <a href="https://www.reddit.com/r/ThunderflowAI /"><img src="https://img.shields.io/badge/Join%20r%2FThunderflowAI -FF4500?style=flat&logo=reddit&logoColor=white" alt="Join r/ThunderflowAI "></a>
 </p>
 <p align="center">
-  <em>Obtenez de l'aide rapidement → <a href="https://discord.gg/roocode">Rejoignez Discord</a> • Vous préférez l'asynchrone ? → <a href="https://www.reddit.com/r/RooCode/">Rejoignez r/RooCode</a></em>
+  <em>Obtenez de l'aide rapidement → <a href="https://discord.gg/ThunderflowAI ">Rejoignez Discord</a> • Vous préférez l'asynchrone ? → <a href="https://www.reddit.com/r/ThunderflowAI /">Rejoignez r/ThunderflowAI </a></em>
 </p>
 
 # Roo Code
@@ -35,7 +35,7 @@
 - [简体中文](../zh-CN/README.md)
 - [繁體中文](../zh-TW/README.md)
 - ...
-    </details>
+      </details>
 
 ---
 
@@ -60,7 +60,7 @@ Roo Code s'adapte à votre façon de travailler, pas l'inverse :
 - Modes Personnalisés : créez des modes spécialisés pour votre équipe ou votre flux de travail
 - Roomote Control : Roomote Control te permet de piloter à distance les tâches exécutées dans ton instance VS Code locale.
 
-En savoir plus : [Utiliser les Modes](https://docs.roocode.com/basic-usage/using-modes) • [Modes personnalisés](https://docs.roocode.com/advanced-usage/custom-modes) • [Roomote Control](https://docs.roocode.com/roo-code-cloud/roomote-control)
+En savoir plus : [Utiliser les Modes](https://docs.ThunderflowAI .com/basic-usage/using-modes) • [Modes personnalisés](https://docs.ThunderflowAI .com/advanced-usage/custom-modes) • [Roomote Control](https://docs.ThunderflowAI .com/roo-code-cloud/roomote-control)
 
 ## Tutoriels & Vidéos de fonctionnalités
 
@@ -73,17 +73,17 @@ En savoir plus : [Utiliser les Modes](https://docs.roocode.com/basic-usage/using
 
 </div>
 <p align="center">
-<a href="https://docs.roocode.com/tutorial-videos">Plus de tutoriels rapides et de vidéos de fonctionnalités...</a>
+<a href="https://docs.ThunderflowAI .com/tutorial-videos">Plus de tutoriels rapides et de vidéos de fonctionnalités...</a>
 </p>
 
 ## Ressources
 
-- **[Documentation](https://docs.roocode.com):** Le guide officiel pour installer, configurer et maîtriser Roo Code.
-- **[Chaîne YouTube](https://youtube.com/@roocodeyt?feature=shared):** Regardez des tutoriels et découvrez les fonctionnalités en action.
-- **[Serveur Discord](https://discord.gg/roocode):** Rejoignez la communauté pour obtenir de l'aide en temps réel et discuter.
-- **[Communauté Reddit](https://www.reddit.com/r/RooCode):** Partagez vos expériences et découvrez ce que les autres construisent.
-- **[Problèmes GitHub](https://github.com/RooCodeInc/Roo-Code/issues):** Signalez des bugs et suivez le développement.
-- **[Demandes de fonctionnalités](https://github.com/RooCodeInc/Roo-Code/discussions/categories/feature-requests?discussions_q=is%3Aopen+category%3A%22Feature+Requests%22+sort%3Atop):** Vous avez une idée ? Partagez-la avec les développeurs.
+- **[Documentation](https://docs.ThunderflowAI .com):** Le guide officiel pour installer, configurer et maîtriser Roo Code.
+- **[Chaîne YouTube](https://youtube.com/@ThunderflowAI yt?feature=shared):** Regardez des tutoriels et découvrez les fonctionnalités en action.
+- **[Serveur Discord](https://discord.gg/ThunderflowAI):** Rejoignez la communauté pour obtenir de l'aide en temps réel et discuter.
+- **[Communauté Reddit](https://www.reddit.com/r/ThunderflowAI):** Partagez vos expériences et découvrez ce que les autres construisent.
+- **[Problèmes GitHub](https://github.com/ThunderflowAI Inc/Roo-Code/issues):** Signalez des bugs et suivez le développement.
+- **[Demandes de fonctionnalités](https://github.com/ThunderflowAI Inc/Roo-Code/discussions/categories/feature-requests?discussions_q=is%3Aopen+category%3A%22Feature+Requests%22+sort%3Atop):** Vous avez une idée ? Partagez-la avec les développeurs.
 
 ---
 
@@ -92,7 +92,7 @@ En savoir plus : [Utiliser les Modes](https://docs.roocode.com/basic-usage/using
 1. **Clonez** le dépôt :
 
 ```sh
-git clone https://github.com/RooCodeInc/Roo-Code.git
+git clone https://github.com/ThunderflowAI Inc/Roo-Code.git
 ```
 
 2. **Installez les dépendances** :
@@ -173,7 +173,7 @@ Merci à tous nos contributeurs qui ont aidé à améliorer Roo Code !
 
 <!-- START CONTRIBUTORS SECTION - AUTO-GENERATED, DO NOT EDIT MANUALLY -->
 
-[![Contributors](https://contrib.rocks/image?repo=RooCodeInc/roo-code&max=120&columns=12&cacheBust=0000000000)](https://github.com/RooCodeInc/roo-code/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=ThunderflowAI Inc/roo-code&max=120&columns=12&cacheBust=0000000000)](https://github.com/ThunderflowAI Inc/roo-code/graphs/contributors)
 
 <!-- END CONTRIBUTORS SECTION -->
 
@@ -183,4 +183,4 @@ Merci à tous nos contributeurs qui ont aidé à améliorer Roo Code !
 
 ---
 
-**Profitez de Roo Code !** Que vous le teniez en laisse courte ou que vous le laissiez errer de manière autonome, nous sommes impatients de voir ce que vous allez construire. Si vous avez des questions ou des idées de fonctionnalités, n'hésitez pas à passer sur notre [communauté Reddit](https://www.reddit.com/r/RooCode/) ou sur [Discord](https://discord.gg/roocode). Bon codage !
+**Profitez de Roo Code !** Que vous le teniez en laisse courte ou que vous le laissiez errer de manière autonome, nous sommes impatients de voir ce que vous allez construire. Si vous avez des questions ou des idées de fonctionnalités, n'hésitez pas à passer sur notre [communauté Reddit](https://www.reddit.com/r/ThunderflowAI /) ou sur [Discord](https://discord.gg/ThunderflowAI). Bon codage !

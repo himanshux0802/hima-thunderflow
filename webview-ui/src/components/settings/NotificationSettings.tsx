@@ -35,7 +35,14 @@ export const NotificationSettings = ({
 			</SectionHeader>
 
 			<Section>
-				<div>
+				<div
+					style={{
+						padding: "12px",
+						borderRadius: "16px",
+						background: "linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+						border: "1px solid rgba(255, 255, 255, 0.1)",
+						boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+					}}>
 					<VSCodeCheckbox
 						checked={ttsEnabled}
 						onChange={(e: any) => setCachedStateField("ttsEnabled", e.target.checked)}
@@ -68,7 +75,14 @@ export const NotificationSettings = ({
 					</div>
 				)}
 
-				<div>
+				<div
+					style={{
+						padding: "12px",
+						borderRadius: "16px",
+						background: "linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+						border: "1px solid rgba(255, 255, 255, 0.1)",
+						boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+					}}>
 					<VSCodeCheckbox
 						checked={soundEnabled}
 						onChange={(e: any) => setCachedStateField("soundEnabled", e.target.checked)}

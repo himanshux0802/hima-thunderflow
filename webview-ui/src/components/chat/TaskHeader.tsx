@@ -1,8 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { useCloudUpsell } from "@src/hooks/useCloudUpsell"
-import { CloudUpsellDialog } from "@src/components/cloud/CloudUpsellDialog"
-import DismissibleUpsell from "@src/components/common/DismissibleUpsell"
 import { FoldVertical, ChevronUp, ChevronDown } from "lucide-react"
 import prettyBytes from "pretty-bytes"
 
@@ -53,34 +50,6 @@ const TaskHeader = ({
 	const { apiConfiguration, currentTaskItem, clineMessages } = useExtensionState()
 	const { id: modelId, info: model } = useSelectedModel(apiConfiguration)
 	const [isTaskExpanded, setIsTaskExpanded] = useState(false)
-	const [showLongRunningTaskMessage, setShowLongRunningTaskMessage] = useState(false)
-	const { isOpen, openUpsell, closeUpsell, handleConnect } = useCloudUpsell({
-		autoOpenOnAuth: false,
-	})
-
-	// Check if the task is complete by looking at the last relevant message (skipping resume messages)
-	const isTaskComplete =
-		clineMessages && clineMessages.length > 0
-			? (() => {
-					const lastRelevantIndex = findLastIndex(
-						clineMessages,
-						(m) => !(m.ask === "resume_task" || m.ask === "resume_completed_task"),
-					)
-					return lastRelevantIndex !== -1
-						? clineMessages[lastRelevantIndex]?.ask === "completion_result"
-						: false
-				})()
-			: false
-
-	useEffect(() => {
-		const timer = setTimeout(() => {
-			if (currentTaskItem && !isTaskComplete) {
-				setShowLongRunningTaskMessage(true)
-			}
-		}, 120_000) // Show upsell after 2 minutes
-
-		return () => clearTimeout(timer)
-	}, [currentTaskItem, isTaskComplete])
 
 	const textContainerRef = useRef<HTMLDivElement>(null)
 	const textRef = useRef<HTMLDivElement>(null)
@@ -101,23 +70,24 @@ const TaskHeader = ({
 
 	return (
 		<div className="pt-2 pb-0 px-3">
-			{showLongRunningTaskMessage && !isTaskComplete && (
-				<DismissibleUpsell
-					upsellId="longRunningTask"
-					onClick={() => openUpsell()}
-					dismissOnClick={false}
-					variant="banner">
-					{t("cloud:upsell.longRunningTask")}
-				</DismissibleUpsell>
-			)}
 			<div
-				className={cn(
-					"px-2.5 pt-2.5 pb-2 flex flex-col gap-1.5 relative z-1 cursor-pointer",
-					"bg-vscode-input-background hover:bg-vscode-input-background/90",
-					"text-vscode-foreground/80 hover:text-vscode-foreground",
-					"shadow-sm shadow-black/30 rounded-md",
-					hasTodos && "border-b-0",
-				)}
+				className={cn("relative z-1 cursor-pointer transition-all duration-200", hasTodos && "border-b-0")}
+				style={{
+					padding: "16px",
+					borderRadius: "16px",
+					background: "linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%)",
+					border: "1px solid rgba(255, 255, 255, 0.1)",
+					boxShadow: "0 4px 12px rgba(0, 0, 0, 0.2)",
+					color: "#f3f4f6",
+				}}
+				onMouseEnter={(e) => {
+					e.currentTarget.style.borderColor = "rgba(0, 122, 204, 0.3)"
+					e.currentTarget.style.boxShadow = "0 6px 16px rgba(0, 0, 0, 0.3)"
+				}}
+				onMouseLeave={(e) => {
+					e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.1)"
+					e.currentTarget.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.2)"
+				}}
 				onClick={(e) => {
 					// Don't expand if clicking on buttons or interactive elements
 					if (
@@ -327,7 +297,6 @@ const TaskHeader = ({
 				)}
 			</div>
 			<TodoListDisplay todos={todos ?? (task as any)?.tool?.todos ?? []} />
-			<CloudUpsellDialog open={isOpen} onOpenChange={closeUpsell} onConnect={handleConnect} />
 		</div>
 	)
 }

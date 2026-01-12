@@ -1,5 +1,5 @@
 {
-	"name": "roo-code",
+	"name": "thunderflow-ai",
 	"packageManager": "pnpm@10.8.1",
 	"engines": {
 		"node": "20.19.2"
@@ -18,9 +18,9 @@
 		"bundle:nightly": "turbo bundle:nightly --log-order grouped --output-logs new-only",
 		"vsix": "turbo vsix --log-order grouped --output-logs new-only",
 		"vsix:nightly": "turbo vsix:nightly --log-order grouped --output-logs new-only",
-		"clean": "turbo clean --log-order grouped --output-logs new-only && rimraf dist out bin .vite-port .turbo",
-		"install:vsix": "pnpm install --frozen-lockfile && pnpm clean && pnpm vsix && node scripts/install-vsix.js",
-		"changeset:version": "cp CHANGELOG.md src/CHANGELOG.md && changeset version && cp -vf src/CHANGELOG.md .",
+		"clean": "turbo clean --log-order grouped --output-logs new-only; rimraf dist out bin .vite-port .turbo",
+		"install:vsix": "pnpm install --frozen-lockfile; pnpm clean; pnpm vsix; node scripts/install-vsix.js",
+		"changeset:version": "cp CHANGELOG.md src/CHANGELOG.md; changeset version; cp -vf src/CHANGELOG.md .",
 		"knip": "knip --include files",
 		"update-contributors": "node scripts/update-contributors.js",
 		"evals": "dotenvx run -f packages/evals/.env.development packages/evals/.env.local -- docker compose -f packages/evals/docker-compose.yml --profile server --profile runner up --build --scale runner=0",

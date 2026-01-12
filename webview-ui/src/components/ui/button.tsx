@@ -9,16 +9,18 @@ const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
-				default: "border border-vscode-input-border bg-primary text-primary-foreground hover:bg-primary/90",
-				destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+				default:
+					"text-white shadow-[0_2px_8px_rgba(0,122,204,0.3)] hover:shadow-[0_4px_12px_rgba(0,122,204,0.4)] [background:linear-gradient(135deg,rgb(0,102,170)_0%,rgb(0,82,140)_100%)] border border-[rgba(0,122,204,0.4)]",
+				destructive:
+					"text-white shadow-[0_2px_8px_rgba(220,38,38,0.3)] hover:shadow-[0_4px_12px_rgba(220,38,38,0.4)] [background:linear-gradient(135deg,rgb(220,38,38)_0%,rgb(185,28,28)_100%)] border border-[rgba(220,38,38,0.4)]",
 				outline:
-					"border border-vscode-input-border bg-transparent hover:bg-accent hover:text-accent-foreground",
+					"border border-[rgba(255,255,255,0.1)] [background:linear-gradient(135deg,rgba(30,30,30,0.95)_0%,rgba(40,40,40,0.9)_100%)] shadow-[0_2px_8px_rgba(0,0,0,0.2)] hover:border-[rgba(0,122,204,0.4)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.3)]",
 				secondary:
-					"border border-vscode-input-border bg-secondary text-secondary-foreground hover:bg-secondary/80",
+					"border border-[rgba(255,255,255,0.1)] [background:linear-gradient(135deg,rgba(30,30,30,0.95)_0%,rgba(40,40,40,0.9)_100%)] shadow-[0_2px_8px_rgba(0,0,0,0.2)] hover:border-[rgba(0,122,204,0.4)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.3)]",
 				ghost: "hover:bg-accent hover:text-accent-foreground",
 				link: "text-primary underline-offset-4 hover:underline",
 				combobox:
-					"border border-vscode-dropdown-border focus-visible:border-vscode-focusBorder bg-vscode-dropdown-background hover:bg-transparent text-vscode-dropdown-foreground font-normal",
+					"border border-[rgba(255,255,255,0.1)] [background:linear-gradient(135deg,rgba(30,30,30,0.95)_0%,rgba(40,40,40,0.9)_100%)] shadow-[0_2px_8px_rgba(0,0,0,0.2)] hover:border-[rgba(0,122,204,0.4)] focus-visible:border-vscode-focusBorder text-vscode-dropdown-foreground font-normal",
 			},
 			size: {
 				default: "h-7 px-3",

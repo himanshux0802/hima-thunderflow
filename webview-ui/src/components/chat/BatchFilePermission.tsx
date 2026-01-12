@@ -25,24 +25,29 @@ export const BatchFilePermission = memo(({ files = [], onPermissionResponse, ts 
 	}
 
 	return (
-		<div className="pt-[5px]">
-			{/* Individual files */}
-			<div className="flex flex-col gap-0 border border-border rounded-md p-1">
-				{files.map((file) => {
+		<div className="pt-1">
+			<div className="border border-vscode-border rounded-sm overflow-hidden bg-vscode-editor-background">
+				{files.map((file, index) => {
 					return (
-						<div key={`${file.path}-${ts}`} className="flex items-center gap-2">
-							<ToolUseBlock className="flex-1">
-								<ToolUseBlockHeader
-									onClick={() => vscode.postMessage({ type: "openFile", text: file.content })}>
+						<div
+							key={`${file.path}-${ts}`}
+							className={`flex items-center gap-3 px-3 py-2.5 hover:bg-vscode-list-hoverBackground cursor-pointer transition-colors group ${
+								index !== files.length - 1 ? "border-b border-vscode-border" : ""
+							}`}
+							onClick={() => vscode.postMessage({ type: "openFile", text: file.content })}>
+							<div className="w-2 h-2 bg-vscode-descriptionForeground rounded-full opacity-50 group-hover:opacity-70 transition-opacity" />
+							<div className="flex-1 min-w-0">
+								<div className="text-sm font-medium text-vscode-foreground truncate">
 									{file.path?.startsWith(".") && <span>.</span>}
-									<span className="whitespace-nowrap overflow-hidden text-ellipsis text-left mr-2 rtl">
-										{removeLeadingNonAlphanumeric(file.path ?? "") + "\u200E"}
-										{file.lineSnippet && ` ${file.lineSnippet}`}
-									</span>
-									<div className="flex-grow"></div>
-									<span className="codicon codicon-link-external text-[13.5px] my-[1px]" />
-								</ToolUseBlockHeader>
-							</ToolUseBlock>
+									{removeLeadingNonAlphanumeric(file.path ?? "")}
+								</div>
+								{file.lineSnippet && (
+									<div className="text-xs text-vscode-descriptionForeground/70 mt-1 truncate">
+										{file.lineSnippet}
+									</div>
+								)}
+							</div>
+							<span className="codicon codicon-link-external text-sm text-vscode-descriptionForeground group-hover:text-vscode-foreground transition-colors" />
 						</div>
 					)
 				})}
